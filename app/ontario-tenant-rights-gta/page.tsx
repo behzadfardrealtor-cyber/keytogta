@@ -7,9 +7,9 @@ import PageViewTracker from "../components/PageViewTracker";
 const siteUrl = "https://www.keytogta.ca";
 const pagePath = "/ontario-tenant-rights-gta";
 const pageUrl = `${siteUrl}${pagePath}`;
-const title = "Ontario Tenant Rights Guide for GTA Renters (2026) | KeyToGTA.ca";
+const title = "Ontario Tenant Rights Guide (2026–2027) | KeyToGTA.ca";
 const description =
-  "Know your rights as an Ontario tenant: the 2026 rent increase guideline, which units are rent-controlled, illegal deposits, landlord entry rules, and when to contact the LTB.";
+  "Ontario tenant rights for 2026–2027: compare the 2.1% and 1.9% rent guidelines by effective year, rent control, deposits, landlord entry, and LTB help.";
 
 export const metadata: Metadata = {
   title,
@@ -37,8 +37,8 @@ export const metadata: Metadata = {
 
 const heroFactRows = [
   { label: "2026 rent increase guideline", status: "2.1%" },
+  { label: "2027 rent increase guideline", status: "1.9%" },
   { label: "Security deposits", status: "Illegal" },
-  { label: "Landlord entry notice", status: "24 hrs" },
 ];
 
 const heroBadges = [
@@ -89,19 +89,19 @@ const unpaidInterestSteps = [
 
 const entryRules = [
   {
-    title: "24 hours' written notice",
+    title: "Notice for repairs and many visits",
     detail:
-      "Your landlord must give written notice at least 24 hours before entering, stating the date, time, and reason for entry.",
+      "For repairs, inspections and many other listed purposes, the landlord must give at least 24 hours' written notice stating the reason, date and time of entry.",
   },
   {
-    title: "8am - 8pm window",
+    title: "8am - 8pm for notified entry",
     detail:
-      "Entry can only happen between 8am and 8pm, at the time stated in the notice.",
+      "An entry on 24 hours' written notice must take place at the stated time between 8am and 8pm. Other entry rules vary by circumstance.",
   },
   {
-    title: "Emergency exception",
+    title: "Entry without written notice",
     detail:
-      "No notice is required if there's an emergency - genuine danger to people or property, such as a fire or a burst pipe.",
+      "Exceptions include an emergency, the tenant's consent at the time, and certain showings to prospective tenants after the tenancy is ending. For a showing, the landlord must make a reasonable effort to inform the tenant before entering.",
   },
 ];
 
@@ -120,6 +120,11 @@ const faqs = [
       "2.1% - the maximum a landlord can raise rent on a rent-controlled unit in 2026 without LTB approval for an above-guideline increase. It applies only to units first occupied on or before November 15, 2018; newer units are exempt from the cap, though the landlord still needs 90 days' written notice.",
   },
   {
+    question: "What is the rent increase guideline in Ontario in 2027?",
+    answer:
+      "1.9% for increases taking effect in 2027 on most rent-controlled units, unless the LTB approves an above-guideline increase. The 2026 guideline is 2.1% for increases taking effect in 2026. Proper notice and the 12-month timing rule still apply.",
+  },
+  {
     question: "Is my apartment rent controlled?",
     answer:
       "It depends when the unit was first occupied for residential use. If it was on or before November 15, 2018, it's rent-controlled and increases are capped at the annual guideline. If it was after that date, it's exempt from the cap - your landlord can raise rent by any amount, but still needs 90 days' written notice and can only do it once every 12 months.",
@@ -132,7 +137,7 @@ const faqs = [
   {
     question: "How much notice does my landlord need to enter my unit?",
     answer:
-      "At least 24 hours' written notice stating the date, time, and reason for entry, and the visit has to fall between 8am and 8pm. The only exception is a genuine emergency, like a fire or burst pipe, where no notice is required.",
+      "For repairs, inspections, and many other listed purposes, at least 24 hours' written notice is required, stating the reason, date and time between 8am and 8pm. Exceptions include emergencies, the tenant's consent at the time, and some showings to prospective tenants when the tenancy is ending; the latter requires a reasonable effort to inform the tenant.",
   },
 ];
 
@@ -142,7 +147,7 @@ const structuredData = [
     "@type": "WebPage",
     "@id": `${pageUrl}#webpage`,
     url: pageUrl,
-    name: "Ontario Tenant Rights Guide for GTA Renters (2026)",
+    name: "Ontario Tenant Rights Guide for GTA Renters (2026–2027)",
     description,
     inLanguage: "en-CA",
     isPartOf: {
@@ -194,17 +199,18 @@ const structuredData = [
     "@context": "https://schema.org",
     "@type": ["Article", "BlogPosting"],
     "@id": `${pageUrl}#article`,
-    headline: "Ontario Tenant Rights Guide for GTA Renters (2026)",
+    headline: "Ontario Tenant Rights Guide for GTA Renters (2026–2027)",
     description,
     image: `${siteUrl}/hero-condo.jpg`,
     datePublished: "2026-07-30",
-    dateModified: "2026-11-16",
+    dateModified: "2026-11-30",
     inLanguage: "en-CA",
     isAccessibleForFree: true,
     articleSection: "Ontario tenant rights",
     keywords: [
       "Ontario tenant rights",
       "rent increase guideline Ontario 2026",
+      "rent increase guideline Ontario 2027",
       "Landlord and Tenant Board",
       "rent-controlled unit Ontario",
     ],
@@ -298,14 +304,14 @@ export default function OntarioTenantRightsPage() {
               GTA Rental Guide
             </p>
             <h1 className="max-w-4xl text-3xl font-black leading-[1.05] tracking-tight md:text-[2.85rem] lg:text-[3rem]">
-              Ontario tenant rights every GTA renter should know (2026)
+              Ontario tenant rights every GTA renter should know (2026–2027)
             </h1>
             <p className="mt-4 max-w-2xl text-base leading-7 text-[#17313A]/72 md:text-lg">
               Rent increases, deposits, and landlord entry are the three
               areas GTA renters ask about most - and the three areas where
-              most confusion happens. This guide covers the 2026 Ontario
-              tenant rights renters actually need: the current rent increase
-              guideline, which units are rent-controlled, what deposits are
+              most confusion happens. This guide covers the 2026 and 2027
+              rent increase guidelines by effective year, which units are
+              rent-controlled, what deposits are
               legal, entry notice rules, and when it&apos;s time to bring in the
               Landlord and Tenant Board.
             </p>
@@ -348,7 +354,7 @@ export default function OntarioTenantRightsPage() {
 
             <div className="p-3 pt-4 md:p-4">
               <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#2F6F6B]">
-                2026 tenant rights snapshot
+                2026–2027 tenant rights snapshot
               </p>
               <p className="mt-2 text-xl font-bold leading-snug">
                 Know the rules before there&apos;s a problem.
@@ -395,20 +401,20 @@ export default function OntarioTenantRightsPage() {
               What are your tenant rights in Ontario right now?
             </h2>
             <p className="mt-5 max-w-3xl leading-8 text-[#17313A]/85">
-              For 2026, the Ontario rent increase guideline is 2.1% - the
-              maximum a rent-controlled landlord can raise rent without LTB
-              approval. Whether that cap applies to you depends on when your
-              unit was first occupied: on or before November 15, 2018, and
-              you&apos;re rent-controlled; after that date, and your unit is
-              exempt from the cap, though the landlord still needs to follow
-              the same notice rules. Deposits are simple: only last month&apos;s
-              rent and a refundable key deposit are legal - security, damage,
-              and pet deposits are not. Entry requires 24 hours&apos; written
-              notice and has to happen between 8am and 8pm, except in a
-              genuine emergency. Any rent increase needs at least 90 days&apos;
-              written notice on the correct LTB form. If a landlord breaks
-              any of these rules, the Landlord and Tenant Board is where you
-              go to fix it.
+              Ontario&apos;s rent increase guideline is 2.1% for increases
+              taking effect in 2026 and 1.9% for increases taking effect in
+              2027. The cap applies to most rent-controlled units; some
+              newer units are exempt. A landlord must generally give at least
+              90 days&apos; written notice for a rent increase. Last-month
+              rent and a refundable key deposit are permitted within the
+              rules; security, damage and pet deposits are not. For repairs
+              and many other visits, entry requires at least 24 hours&apos;
+              written notice, but the law also allows entry without written
+              notice in specific situations. Check the{" "}
+              <a href="https://tribunalsontario.ca/documents/ltb/Brochures/Guide%20to%20RTA%20%28English%29.html" className="font-semibold text-[#246860] underline underline-offset-4">
+                LTB guide to entry rules
+              </a>{" "}
+              for the applicable situation.
             </p>
           </div>
         </div>
@@ -420,7 +426,7 @@ export default function OntarioTenantRightsPage() {
             Rent Increases
           </p>
           <h2 className="max-w-4xl text-3xl font-bold md:text-5xl">
-            The 2026 Ontario rent increase guideline
+            Ontario rent increase guidelines for 2026 and 2027
           </h2>
           <p className="mt-5 max-w-3xl leading-8 text-[#17313A]/72">
             2.1% is the maximum a landlord can raise rent on a rent-controlled
@@ -513,7 +519,6 @@ export default function OntarioTenantRightsPage() {
               </article>
             ))}
           </div>
-
           <div className="mt-10 rounded-[2rem] border border-[#2F6F6B]/25 bg-white p-8">
             <h3 className="text-xl font-bold text-[#2F6F6B]">
               If your landlord doesn&apos;t pay the interest owed
@@ -563,6 +568,9 @@ export default function OntarioTenantRightsPage() {
               </article>
             ))}
           </div>
+          <p className="mt-5 max-w-3xl text-sm leading-6 text-[#17313A]/75">
+            See the <a href="https://tribunalsontario.ca/documents/ltb/Brochures/Guide%20to%20RTA%20%28English%29.html" className="font-semibold text-[#2F6F6B] underline underline-offset-2">LTB guide to landlord entry</a> for other exceptions, including agreed cleaning access.
+          </p>
         </div>
       </section>
 

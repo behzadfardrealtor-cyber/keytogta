@@ -13,10 +13,13 @@ type AreaPageData = {
   name: string;
   title: string;
   priceRange: string;
+  priceLabel?: string;
   intro: string;
   areas?: string[];
   rentDetail?: string;
   rentSource?: string;
+  rentSourceUrl?: string;
+  transitSourceUrl?: string;
   neighbourhoods?: NeighbourhoodDetail[];
   gettingAround?: string;
   schoolsNote?: string;
@@ -35,7 +38,7 @@ const areaPages: Record<string, AreaPageData> = {
     intro:
       "North York is one of the GTA's most active rental markets - strong subway access, a wide mix of condo stock, and everyday shopping and services close by in most pockets.",
     rentDetail:
-      "One-bedroom units in North York currently run roughly $1,950 to $2,150 a month. liv.rent's Ontario Rent Report (January 2026) put the Toronto-wide unfurnished one-bedroom average at $1,993/month, with North York down 3.66% that month, while Zumper's May 2026 data showed a North York-area average of roughly $2,044/month. Rents here move month to month, so treat this as a planning range, not a fixed number.",
+      "This $1,950 to $2,150 planning range reflects earlier 2026 market snapshots, not a live quote. liv.rent's Ontario Rent Report (January 2026) put the Toronto-wide unfurnished one-bedroom average at $1,993/month, with North York down 3.66% that month, while Zumper's May 2026 data showed a North York-area average of roughly $2,044/month. Check current listings for the unit type and neighbourhood you want.",
     rentSource:
       "Sources: liv.rent Ontario Rent Report (January 2026); Zumper (May 2026). Figures are monthly averages that change regularly - treat as directional, not exact.",
     neighbourhoods: [
@@ -68,13 +71,15 @@ const areaPages: Record<string, AreaPageData> = {
   vaughan: {
     name: "Vaughan",
     title: "Vaughan Condo Rentals",
-    priceRange: "$2,000 - $2,900",
+    priceRange: "$2,172/month",
+    priceLabel: "Q3 2026 leased 1BR condo average",
     intro:
       "Vaughan is one of the few GTA municipalities outside Toronto with direct subway access, alongside newer condo stock, more space, parking options, and easy reach to Highways 400 and 407.",
     rentDetail:
-      "One-bedroom units in Vaughan currently run roughly $2,000 to $2,900 a month, based on current liv.rent listing data. Rents move regularly, so treat this as a planning range, not a fixed number.",
+      "In Q3 2026, 603 one-bedroom condo apartments leased in Vaughan through TRREB's MLS system at an average of $2,172 per month. This is a historical average of completed condo leases, not a current asking price or a house-rental estimate. Compare today's available listings for your specific needs.",
     rentSource:
-      "Source: liv.rent current listing data. Figures are monthly averages that change regularly - treat as directional, not exact.",
+      "Source: TRREB Rental Market Report, Q3 2026, Apartments table (Vaughan, 1BR leased average).",
+    rentSourceUrl: "https://trreb.ca/wp-content/files/market-stats/rental-reports/rental_report_Q3-2026.pdf#page=2",
     neighbourhoods: [
       {
         name: "VMC (Vaughan Metropolitan Centre)",
@@ -103,13 +108,15 @@ const areaPages: Record<string, AreaPageData> = {
   "richmond-hill": {
     name: "Richmond Hill",
     title: "Richmond Hill Rentals",
-    priceRange: "$2,000 - $3,000",
+    priceRange: "$2,299/month",
+    priceLabel: "Q3 2026 leased 1BR condo average",
     intro:
       "Richmond Hill is popular with renters who want quieter communities, parking, and more space, with GO Transit and VIVA bus rapid transit connections into York Region and Toronto.",
     rentDetail:
-      "One-bedroom units in Richmond Hill currently run roughly $2,000 to $3,000 a month, based on current liv.rent listing data. Rents move regularly, so treat this as a planning range, not a fixed number.",
+      "In Q3 2026, 203 one-bedroom condo apartments leased in Richmond Hill through TRREB's MLS system at an average of $2,299 per month. This is a historical average of completed condo leases, not a current asking price or a house-rental estimate. Compare current listings before setting a budget.",
     rentSource:
-      "Source: liv.rent current listing data. Figures are monthly averages that change regularly - treat as directional, not exact.",
+      "Source: TRREB Rental Market Report, Q3 2026, Apartments table (Richmond Hill, 1BR leased average).",
+    rentSourceUrl: "https://trreb.ca/wp-content/files/market-stats/rental-reports/rental_report_Q3-2026.pdf#page=2",
     neighbourhoods: [
       {
         name: "Yonge Street Corridor",
@@ -133,18 +140,21 @@ const areaPages: Record<string, AreaPageData> = {
       },
     ],
     gettingAround:
-      "Richmond Hill is not currently on the subway. The Yonge North Subway Extension - extending TTC Line 1 north from Finch Station into Richmond Hill, with new stations including one near Langstaff GO - is still in the procurement and planning stage as of early 2026, with an opening date in the 2030s. It does not exist yet. Today, Richmond Hill is served by York Region Transit's VIVA bus rapid transit along Yonge Street, connecting to TTC Line 1 at Finch Station by bus, and by GO Transit's Richmond Hill line, with Langstaff and Richmond Hill GO stations.",
+      "Richmond Hill is not currently served by the TTC subway. For the Yonge North Subway Extension, the tunnel launch shaft excavation was completed in July 2026, and assembly of the first tunnel boring machine was underway in October 2026. The extension is under construction, but no subway service to Richmond Hill is available yet; do not plan a current commute around it. Today, compare York Region Transit Viva buses connecting to TTC Line 1 at Finch and GO Transit service from Langstaff or Richmond Hill GO stations.",
+    transitSourceUrl: "https://www.metrolinx.com/en/news/first-yonge-north-subway-extension-tunnel-boring-machine-arrives",
   },
   markham: {
     name: "Markham",
     title: "Markham Condo Rentals",
-    priceRange: "$1,950 - $2,100",
+    priceRange: "$2,281/month",
+    priceLabel: "Q3 2026 leased 1BR condo average",
     intro:
       "Markham is one of York Region's most active rental markets, with a wide mix of newer condo stock, strong GO Transit and VIVA bus rapid transit connections, and easy access to Highways 404 and 407.",
     rentDetail:
-      "One-bedroom units in Markham currently average roughly $1,950 to $2,100 a month. Markham saw the largest year-over-year rent decline of any GTA market in the past year: liv.rent's Ontario Rent Report (April 2026) recorded one-bedroom rents falling from $2,295/month in April 2025 to $2,007/month in April 2026 - a 12.5% drop. That's good news if you're renting here now, and it means the older $2,300-$3,400+ range previously shown on this page was overstated relative to the current market. Rents move month to month, so treat this as a planning range, not a fixed number.",
+      "In Q3 2026, 473 one-bedroom condo apartments leased in Markham through TRREB's MLS system at an average of $2,281 per month. This historical leased average differs from asking rents and from earlier 2026 snapshots, and it is not a quote for a specific condo or house. Compare current listings and the terms of each unit.",
     rentSource:
-      "Source: liv.rent Ontario Rent Report (April 2026). Figures are monthly averages that change regularly - treat as directional, not exact.",
+      "Source: TRREB Rental Market Report, Q3 2026, Apartments table (Markham, 1BR leased average).",
+    rentSourceUrl: "https://trreb.ca/wp-content/files/market-stats/rental-reports/rental_report_Q3-2026.pdf#page=2",
     neighbourhoods: [
       {
         name: "Downtown Markham",
@@ -229,7 +239,7 @@ export async function generateMetadata({
 
   const title = page.metaTitle ?? page.title + " | Key to GTA";
   const description =
-    page.metaDescription ?? page.intro + " Estimated rental range: " + page.priceRange + ".";
+    page.metaDescription ?? page.intro + " " + (page.priceLabel ?? "Dated 2026 planning snapshot") + ": " + page.priceRange + ".";
 
   return {
     title,
@@ -305,7 +315,7 @@ export default async function AreaPage({
 
           <div className="mt-8 rounded-[2rem] border border-[#E8E4DD] bg-white p-8 shadow-[0_18px_50px_rgba(23,49,58,.06)]">
             <p className="text-sm uppercase tracking-[0.25em] text-[#17313A]/68">
-              Estimated Rental Range
+              {page.priceLabel ?? "Dated 2026 planning snapshot"}
             </p>
 
             <h2 className="mt-3 text-4xl font-bold text-[#2F6F6B]">
@@ -315,13 +325,14 @@ export default async function AreaPage({
 
           {page.rentDetail && (
             <div className="mt-8">
-              <h2 className="text-2xl font-bold">What you&apos;ll actually pay</h2>
+              <h2 className="text-2xl font-bold">Understanding the rent figure</h2>
               <p className="mt-3 max-w-3xl leading-7 text-[#17313A]/72">
                 {page.rentDetail}
               </p>
               {page.rentSource && (
                 <p className="mt-3 max-w-3xl text-xs leading-5 text-[#17313A]/68">
                   {page.rentSource}
+                  {page.rentSourceUrl && <> <a href={page.rentSourceUrl} className="font-semibold text-[#2F6F6B] underline underline-offset-2">Read the TRREB report</a>.</>}
                 </p>
               )}
             </div>
@@ -365,6 +376,11 @@ export default async function AreaPage({
               <p className="mt-3 max-w-3xl leading-7 text-[#17313A]/72">
                 {page.gettingAround}
               </p>
+              {page.transitSourceUrl && (
+                <p className="mt-3 max-w-3xl text-sm leading-6 text-[#17313A]/80">
+                  Construction update: <a href={page.transitSourceUrl} className="underline underline-offset-2">Metrolinx, October 26, 2026</a>.
+                </p>
+              )}
               {area === "vaughan" && (
                 <p className="mt-3 max-w-3xl text-sm leading-6 text-[#17313A]/80">
                   Official transit information: <a href="https://www.ttc.ca/subway-stations/Vaughan-Metropolitan-Centre-station" className="underline underline-offset-2">TTC Vaughan Metropolitan Centre</a>, <a href="https://www.gotransit.com/en/find-a-station-or-stop/02157" className="underline underline-offset-2">Maple GO</a>, and <a href="https://www.gotransit.com/en/find-a-station-or-stop/00028" className="underline underline-offset-2">Rutherford GO</a>.

@@ -13,7 +13,7 @@ export const areaLinks = [
     description: "VMC, newer condos, parking, Highway 400/407 access.",
     image: "/vaughan.jpg",
     tag: "Best for newer condos",
-    rent: "$2,000 - $2,900",
+    rent: "$2,172/mo · Q3 2026 leased 1BR condo avg.",
   },
   {
     name: "Richmond Hill",
@@ -21,7 +21,7 @@ export const areaLinks = [
     description: "Quiet communities, parking, family-friendly rental options.",
     image: "/richmond-hill.jpg",
     tag: "Best for quiet living",
-    rent: "$2,000 - $3,000",
+    rent: "$2,299/mo · Q3 2026 leased 1BR condo avg.",
   },
   {
     name: "Markham",
@@ -29,7 +29,7 @@ export const areaLinks = [
     description: "Downtown Markham, Unionville, newer buildings, York Region access.",
     image: "/markham.jpg",
     tag: "Best for lifestyle balance",
-    rent: "$1,950 - $2,100",
+    rent: "$2,281/mo · Q3 2026 leased 1BR condo avg.",
   },
   {
     name: "Scarborough",
