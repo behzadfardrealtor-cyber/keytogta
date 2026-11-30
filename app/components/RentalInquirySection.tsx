@@ -50,11 +50,15 @@ export default function RentalInquirySection() {
   const [unconfirmed, setUnconfirmed] = useState(false);
   const [reference, setReference] = useState("");
   const [existingReference, setExistingReference] = useState<string | null>(null);
+  const [guideTopic, setGuideTopic] = useState<string | null>(null);
   const started = useRef(false);
   const active = useRef(false);
 
   useEffect(() => {
     const timeout = window.setTimeout(() => setMounted(true), 0);
+    if (new URLSearchParams(window.location.search).get("topic") === "proof-of-funds") {
+      setGuideTopic("Proof of Funds guide");
+    }
     const refresh = () => setExistingReference(getConfirmedLead());
     refresh();
     window.addEventListener(leadSessionEvent, refresh);
@@ -94,6 +98,7 @@ export default function RentalInquirySection() {
     setReference(leadId);
     const area = form.area === "Other GTA area" ? form.otherArea.trim() : form.area;
     const notes = [
+      guideTopic ? `Started from: ${guideTopic}` : "",
       `Property type: ${form.propertyType}`,
       form.bedrooms ? `Bedrooms: ${form.bedrooms}` : "",
       form.parking ? `Parking: ${form.parking}` : "",
@@ -147,6 +152,7 @@ export default function RentalInquirySection() {
           <h2 className="mt-4 text-3xl font-black leading-tight md:text-4xl">Tell Behzad what you need</h2>
           <p className="mt-5 leading-7 text-[#17313A]/80">Share your area, timing, and the kind of condo or house you want. Behzad will review your request personally and discuss possible next steps with you.</p>
           <p className="mt-4 text-sm leading-6 text-[#17313A]/80">Choose this for a personal reply about your rental search. No credit score, income details, or document uploads are needed. An international phone number is welcome, and you can use email instead.</p>
+          {guideTopic && <p className="mt-4 rounded-xl border border-[#2F6F6B]/25 bg-white/80 p-4 text-sm leading-6">Coming from the {guideTopic}? Mention your question in the optional box. Do not send financial documents with this first request.</p>}
           <a href="#rental-match" className="mt-6 inline-block font-semibold text-[#246860] underline underline-offset-4">Want a detailed readiness report instead? Use the optional two-step tool.</a>
         </div>
 

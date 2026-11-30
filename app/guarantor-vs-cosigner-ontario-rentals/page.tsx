@@ -9,7 +9,7 @@ const pagePath = "/guarantor-vs-cosigner-ontario-rentals";
 const pageUrl = `${siteUrl}${pagePath}`;
 const title = "Guarantor vs. Co-Signer for Ontario Rentals (2026) | KeyToGTA.ca";
 const description =
-  "What's the real difference between a guarantor and a co-signer in Ontario? Liability, required documents, and what to do if you don't have either.";
+  "Guarantor or co-signer for an Ontario rental? Learn why the agreement's wording and right to occupy matter, what to check before signing, and how to prepare without one.";
 
 export const metadata: Metadata = {
   title,
@@ -36,55 +36,55 @@ export const metadata: Metadata = {
 };
 
 const heroFactRows = [
-  { label: "Co-signer liability", status: "From day one" },
-  { label: "Guarantor liability", status: "Only if tenant defaults" },
-  { label: "Typical guarantee term", status: "12 months" },
+  { label: "Who may occupy?", status: "Check the agreement" },
+  { label: "Payment obligation", status: "Read the exact terms" },
+  { label: "How long it lasts", status: "Check the end date" },
 ];
 
 const heroBadges = [
-  "Named on the lease vs. separate agreement",
-  "Same documents as primary tenant",
+  "Labels alone do not decide tenant status",
+  "Confirm the payment promise",
   "Human Rights Code applies",
-  "Paid guarantor alternative",
+  "Check renewal wording",
 ];
 
 const comparisonCards = [
   {
     label: "Co-signer",
-    status: "Liability starts day one",
+    status: "Check what they sign and promise",
     detail:
-      "A co-signer signs the lease directly, as a named party to the agreement itself. That means a landlord can pursue a co-signer for unpaid rent or damages the same way they'd pursue the primary tenant - immediately, not as a backup plan. No default has to happen first.",
+      "A person called a co-signer may sign the lease or another agreement. Check whether they have a right to occupy the unit, exactly what payments they promise to cover, and how long that promise lasts. Their name on the lease alone does not automatically make them a tenant under Ontario's Residential Tenancies Act.",
   },
   {
     label: "Guarantor",
-    status: "Liability only on default",
+    status: "Read the guarantee's scope",
     detail:
-      "A guarantor signs a separate agreement, not the lease. Their liability is contingent - it only activates if the tenant fails to pay rent or breaches the lease. In practice, this is the far more common arrangement in the GTA rental market, since it's a lower-commitment ask for whoever's backing the application.",
+      "A guarantor promises to cover an obligation stated in the guarantee, often unpaid rent. The guarantee may be separate or included with lease paperwork. Do not assume it is limited to one year, rent alone, or a particular trigger: read the exact agreement and get legal advice before signing if its scope is unclear.",
   },
 ];
 
 const documentSteps = [
-  "Government-issued ID.",
-  "Proof of income - pay stubs, an employment letter, or a Notice of Assessment for self-employed guarantors.",
-  "A credit report, or consent to a credit check.",
-  "Sometimes recent bank statements, especially if the guarantor's income is inconsistent month to month.",
+  "Identity details appropriate to the application, provided through a secure channel.",
+  "Relevant proof of income, such as pay stubs, an employment letter, or an applicable Notice of Assessment.",
+  "Available credit or rental references, where relevant to the request.",
+  "If bank records are requested, ask what needs to be verified and whether a less intrusive document will suffice.",
 ];
 
 const noGuarantorOptions = [
   {
-    title: "A paid professional guarantor service",
+    title: "Explain your existing evidence",
     detail:
-      "Typically 5-10% of the annual rent as a one-time fee. Used specifically by applicants who don't have anyone able or willing to personally backstop the lease.",
+      "Ask which concern the landlord needs addressed. Relevant proof of income or savings, rental references, and available credit information may help explain your file. Acceptance is not guaranteed.",
   },
   {
     title: "A co-tenant or roommate with stronger income or credit",
     detail:
-      "Added to the lease directly rather than as a guarantor - this changes the application's numbers rather than adding a third party's liability to the mix.",
+      "Only consider a genuine co-tenant who intends to live in the home. All parties should understand their rights and obligations before signing; adding a name solely to strengthen a file can create serious legal confusion.",
   },
   {
     title: "Building independent Canadian credit history first",
     detail:
-      "So the application clears the landlord's bar on its own, without needing a guarantor at all.",
+      "If your move-in date is flexible, building a credit file and collecting reliable references can give you more information to present. No credit score guarantees approval.",
   },
 ];
 
@@ -92,22 +92,22 @@ const faqs = [
   {
     question: "What is the difference between a guarantor and a co-signer in Ontario?",
     answer:
-      "A co-signer is named directly on the lease and shares liability with the tenant from day one - a landlord can pursue them for unpaid rent or damages immediately, with no default required first. A guarantor signs a separate agreement, not the lease itself, and is only liable if the tenant actually defaults. Landlords and listings in the GTA often use the two words interchangeably, but the specific document being signed - lease vs. separate agreement - is what actually determines which one applies.",
+      "The labels are often used loosely. What matters is the actual promise in the signed agreement and whether the person has a right to occupy the unit. Ontario's Landlord and Tenant Board says a person who guarantees rent does not automatically become a tenant just because their name appears in the lease. Review the wording before anyone signs.",
   },
   {
     question: "Can a landlord in Ontario require a guarantor?",
     answer:
-      "Yes. Ontario law doesn't prohibit a landlord from asking for a guarantor or co-signer, and it's a common request when a tenant's income, credit, or rental history alone doesn't clear the landlord's bar. What a landlord can't do is use that requirement to discriminate against a protected ground under the Human Rights Code - for example, requiring a guarantor specifically because an applicant is a newcomer or receives social assistance, rather than because of their actual income or credit file.",
+      "A landlord may request a guarantee, but Ontario's Human Rights Code applies. The Ontario Human Rights Commission says landlords must not single out people for a guarantor requirement because they are newcomers, receive social assistance, or belong to another protected group. Ask what information the landlord needs and seek advice if a requirement appears discriminatory.",
   },
   {
     question: "Does a guarantor agreement expire when the lease renews?",
     answer:
-      "It depends entirely on the specific wording of the agreement, not on a fixed rule. Guarantee agreements typically cover the lease's initial term - commonly 12 months in the GTA - but some are written to extend automatically into a renewal or month-to-month period, and some aren't. Both the tenant and the guarantor should read the exact wording before signing, since assuming either way can be a costly mistake.",
+      "Do not assume it ends after the first year or continues forever. Check the agreement's end date, renewal language, and what happens if the tenancy continues month to month. Ask a legal professional to review unclear terms before signing.",
   },
   {
     question: "What if I don't have anyone who can be my guarantor?",
     answer:
-      "You've still got real options: a paid professional guarantor service (typically 5-10% of annual rent), adding a co-tenant or roommate with stronger income or credit directly to the lease instead of as a guarantor, or building independent Canadian credit history and income proof before you apply so the application clears the bar on its own.",
+      "Ask what concern needs addressing and offer relevant, accurate evidence such as income documents, savings confirmation, or rental references. A genuine co-tenant may apply with you if they intend to live there. The landlord must assess applicants consistently with Ontario human rights rules; no particular document guarantees approval.",
   },
 ];
 
@@ -268,12 +268,10 @@ export default function GuarantorVsCosignerPage() {
             </h1>
             <p className="mt-4 max-w-2xl text-base leading-7 text-[#17313A]/72 md:text-lg">
               Landlords use &quot;guarantor&quot; and &quot;co-signer&quot;
-              almost interchangeably, but they create very different legal
-              exposure - for the person signing, and for how a rental
-              application should be structured. This guide covers the real
-              distinction, when Ontario landlords can ask for one, what
-              documents they&apos;ll need, and what to do if you don&apos;t
-              have anyone who can act as either.
+              loosely. The obligations depend on the words a person signs
+              and whether they have a right to occupy the unit. This guide
+              covers what to check, Ontario human rights rules, and how to
+              prepare an application if you do not have someone to ask.
             </p>
 
             <div className="mt-5 flex flex-col gap-3 sm:flex-row">
@@ -317,7 +315,7 @@ export default function GuarantorVsCosignerPage() {
                 Guarantor vs. co-signer snapshot
               </p>
               <p className="mt-2 text-xl font-bold leading-snug">
-                Same word, two very different documents.
+                Read the promise, not just the label.
               </p>
 
               <div className="mt-4 grid gap-2">
@@ -361,19 +359,16 @@ export default function GuarantorVsCosignerPage() {
               What&apos;s the difference between a guarantor and a co-signer in Ontario?
             </h2>
             <p className="mt-5 max-w-3xl leading-8 text-[#17313A]/85">
-              A co-signer is named directly on the lease, alongside the
-              tenant - which means their liability for rent and damages
-              starts on day one, the same as the tenant&apos;s. A guarantor
-              signs a separate agreement instead of the lease itself, so
-              their liability is contingent: it only activates if the tenant
-              actually defaults. Landlords and listings in the GTA often use
-              the two words as if they mean the same thing, but the specific
-              document being signed is what actually determines which one
-              applies - not the label on the request. Both are asked for the
-              same underlying reason: the tenant&apos;s income, credit, or
-              rental history alone didn&apos;t clear the landlord&apos;s bar,
-              and both are typically asked to provide the same supporting
-              documents as the primary tenant.
+              The names &quot;guarantor&quot; and &quot;co-signer&quot; do not,
+              by themselves, establish who is a tenant or the exact extent of
+              a payment obligation. Read the signed agreement for what the
+              person promises to pay, the duration, and any right to occupy.
+              The{" "}
+              <a href="https://tribunalsontario.ca/documents/ltb/Interpretation%20Guidelines/21%20-%20Landlords%20Tenants%20Occupants%20and%20Residential%20Tenancies.html" className="font-semibold text-[#2F6F6B] underline underline-offset-2">
+                Landlord and Tenant Board&apos;s interpretation guideline
+              </a>{" "}
+              says a person who guarantees rent may be named in an agreement
+              without becoming a tenant if they have no right to occupy.
             </p>
           </div>
         </div>
@@ -404,13 +399,13 @@ export default function GuarantorVsCosignerPage() {
           </div>
 
           <p className="mt-6 max-w-3xl text-sm leading-6 text-[#17313A]/68">
-            In everyday conversation, GTA landlords and listings often use
-            &quot;guarantor&quot; and &quot;co-signer&quot; interchangeably -
-            but the paperwork determines which one actually applies, not the
-            label a landlord uses. If you&apos;re being asked to add someone
-            to a rental file, confirm which document they&apos;re actually
-            signing before assuming the lighter, contingent-liability version
-            is the one on the table.
+            Before anyone signs, ask for the complete agreement and identify
+            the payment obligations, any right to occupy, when the promise
+            begins and ends, and whether it extends on renewal. The{" "}
+            <a href="https://tribunalsontario.ca/documents/ltb/Interpretation%20Guidelines/21%20-%20Landlords%20Tenants%20Occupants%20and%20Residential%20Tenancies.html" className="font-semibold text-[#2F6F6B] underline underline-offset-2">
+              LTB guideline on landlords, tenants and occupants
+            </a>{" "}
+            explains why a name or title alone does not settle tenant status.
           </p>
         </div>
       </section>
@@ -426,21 +421,18 @@ export default function GuarantorVsCosignerPage() {
 
           <div className="mt-10 max-w-3xl rounded-[2rem] bg-[#F7F7F2] p-6 md:p-8">
             <p className="leading-7 text-[#17313A]/72">
-              Ontario law doesn&apos;t prohibit a landlord from asking for a
-              guarantor or co-signer - it&apos;s a common request when a
-              tenant&apos;s income, credit history, or rental history alone
-              doesn&apos;t clear the landlord&apos;s bar, and it&apos;s
-              frequently used for students, newcomers, and applicants early
-              in their credit journey.
+              Ontario permits guarantees in rental screening, subject to
+              human rights protections. A landlord cannot simply impose a
+              guarantor requirement on an applicant because they are a
+              newcomer, receive social assistance, or belong to another
+              group protected by the Human Rights Code.
             </p>
             <p className="mt-4 leading-7 text-[#17313A]/72">
-              What a landlord can&apos;t do is use the guarantor requirement
-              to discriminate against a protected ground under Ontario&apos;s
-              Human Rights Code - for example, requiring a guarantor
-              specifically because an applicant is a newcomer or receives
-              social assistance, rather than because of their actual income
-              or credit file. For the full picture of what landlords can and
-              can&apos;t screen for, see our{" "}
+              See the{" "}
+              <a href="https://www.ohrc.on.ca/en/policy-human-rights-and-rental-housing/v-identifying-discrimination-rental-housing" className="text-[#2F6F6B] underline underline-offset-2 hover:text-[#17313A]">
+                Ontario Human Rights Commission policy on guarantors
+              </a>{" "}
+              for the screening rules. For a broader overview, see our{" "}
               <Link
                 href="/ontario-tenant-rights-gta"
                 className="text-[#2F6F6B] underline underline-offset-2 hover:text-[#17313A]"
@@ -462,10 +454,10 @@ export default function GuarantorVsCosignerPage() {
             What documents will my guarantor or co-signer need?
           </h2>
           <p className="mt-5 max-w-3xl leading-8 text-[#17313A]/72">
-            Landlords generally ask a guarantor or co-signer for the same
-            documentation as the primary tenant - the file needs to prove
-            they can actually cover the rent if it comes to that, not just
-            that they&apos;re willing to sign.
+            Requirements vary by landlord and the agreement. Ask which
+            information is needed to assess the proposed guarantee and
+            share relevant records through a secure channel only after
+            checking the recipient and purpose.
           </p>
 
           <ul className="mt-8 max-w-3xl space-y-2">
@@ -492,8 +484,7 @@ export default function GuarantorVsCosignerPage() {
             >
               credit score guide
             </Link>{" "}
-            for the benchmarks landlords screen a guarantor&apos;s credit
-            against.
+            to understand credit information in a rental application.
           </p>
         </div>
       </section>
@@ -509,12 +500,10 @@ export default function GuarantorVsCosignerPage() {
 
           <div className="mt-10 max-w-3xl rounded-[2rem] bg-[#F7F7F2] p-6 md:p-8">
             <p className="leading-7 text-[#17313A]/72">
-              Typically, a guarantor or co-signer agreement covers the
-              lease&apos;s initial term - commonly 12 months in the GTA.
-              Whether it extends into a renewal or month-to-month period
-              after that depends entirely on the exact wording of the
-              agreement, not on a fixed rule: some guarantees are written to
-              continue automatically, and some aren&apos;t.
+              Do not assume a guarantee ends after the initial lease term.
+              Check its dates, the renewal language, and whether it covers
+              a month-to-month continuation. Its duration depends on the
+              actual agreement, not a universal 12-month rule.
             </p>
             <p className="mt-4 leading-7 text-[#17313A]/72">
               This is worth reading carefully on both sides before signing -
@@ -533,7 +522,7 @@ export default function GuarantorVsCosignerPage() {
             No Guarantor Available
           </p>
           <h2 className="max-w-4xl text-3xl font-bold md:text-5xl">
-            No guarantor available? Here&apos;s what else works
+            No guarantor available? Ways to prepare
           </h2>
 
           <div className="mt-10 grid gap-5 md:grid-cols-3">
@@ -560,7 +549,7 @@ export default function GuarantorVsCosignerPage() {
             >
               credit score guide
             </Link>{" "}
-            for the fastest ways to build a strong file without a guarantor.
+            for how credit information may fit into your file.
             If a thin or missing Canadian credit file is the real issue, see
             our{" "}
             <Link
@@ -569,7 +558,7 @@ export default function GuarantorVsCosignerPage() {
             >
               guide to renting without Canadian credit history
             </Link>{" "}
-            for what actually works instead of a guarantor.
+            for other information you may be able to provide.
           </p>
         </div>
       </section>
