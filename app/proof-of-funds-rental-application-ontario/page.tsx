@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import FooterSection from "../components/FooterSection";
+import GuideInquiryLink from "../components/GuideInquiryLink";
 
 const siteUrl = "https://www.keytogta.ca";
 const pagePath = "/proof-of-funds-rental-application-ontario";
@@ -96,6 +97,15 @@ export default function ProofOfFundsRentalApplicationPage() {
             or could a shorter document answer the question? Here is a practical
             way to prepare a useful file while limiting what you share.
           </p>
+          <div className="mt-7 flex flex-col items-start gap-3 sm:flex-row sm:items-center">
+            <GuideInquiryLink
+              placement="hero"
+              className="inline-flex min-h-12 items-center justify-center rounded-full bg-[#2F6F6B] px-6 py-3 text-center font-bold text-white hover:bg-[#17313A] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#2F6F6B]"
+            >
+              Ask Behzad about my rental application
+            </GuideInquiryLink>
+            <span className="text-sm text-[#17313A]/80">A short request. No bank statements or credit report needed.</span>
+          </div>
           <p className="mt-5 text-sm text-[#17313A]/70">
             General renter information, not legal advice. Requests vary by
             application; confirm the purpose before sending financial records.
@@ -339,12 +349,12 @@ export default function ProofOfFundsRentalApplicationPage() {
               a GTA condo or house rental, Key to GTA can help you review your
               document preparation and options.
             </p>
-            <Link
-              href="/#rental-inquiry"
+            <GuideInquiryLink
+              placement="article_end"
               className="mt-6 inline-flex rounded-full bg-[#2F6F6B] px-6 py-3 font-bold text-white hover:bg-[#17313A]"
             >
-              Review My Rental Options
-            </Link>
+              Ask Behzad about my rental application
+            </GuideInquiryLink>
           </section>
         </div>
       </article>
