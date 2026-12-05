@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import FooterSection from "../../components/FooterSection";
 import PageViewTracker from "../../components/PageViewTracker";
+import AreaInquiryLink from "../../components/AreaInquiryLink";
 
 type NeighbourhoodDetail = {
   name: string;
@@ -271,12 +272,7 @@ export default async function AreaPage({
             Key to GTA
           </Link>
 
-          <Link
-            href="/#rental-match"
-            className="rounded-full bg-[#2F6F6B] px-5 py-3 text-sm font-semibold text-white shadow-[0_16px_34px_rgba(47,111,107,.20)] transition hover:scale-[1.03] hover:bg-[#17313A]"
-          >
-            Check Rental Match
-          </Link>
+          <AreaInquiryLink area={area} areaName={page.name} placement="header" />
         </div>
       </header>
 
@@ -401,12 +397,11 @@ export default async function AreaPage({
           )}
 
           <div className="mt-10">
-            <Link
-              href="/#rental-match"
-              className="inline-flex rounded-2xl bg-[#2F6F6B] px-6 py-4 font-semibold text-white shadow-[0_18px_38px_rgba(47,111,107,.24)] ring-1 ring-[#2F6F6B]/20 transition hover:scale-[1.03] hover:bg-[#17313A] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#2F6F6B]"
-            >
-              Start Rental Match
-            </Link>
+            <AreaInquiryLink area={area} areaName={page.name} placement="article_end" />
+            <p className="mt-3 text-sm text-[#17313A]/75">
+              No credit score or documents needed for the first request. Prefer a detailed review?{" "}
+              <Link href="/#rental-match" className="font-semibold underline underline-offset-2">Use Rental Readiness</Link>.
+            </p>
           </div>
         </div>
       </section>
