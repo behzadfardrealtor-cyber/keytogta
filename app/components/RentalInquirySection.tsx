@@ -55,10 +55,20 @@ export default function RentalInquirySection() {
   const active = useRef(false);
 
   useEffect(() => {
-    const timeout = window.setTimeout(() => setMounted(true), 0);
-    if (new URLSearchParams(window.location.search).get("topic") === "proof-of-funds") {
-      setGuideTopic("Proof of Funds guide");
-    }
+    const search = new URLSearchParams(window.location.search);
+    const areas: Record<string, string> = {
+      "north-york": "North York", toronto: "Toronto", vaughan: "Vaughan",
+      "richmond-hill": "Richmond Hill", markham: "Markham", scarborough: "Scarborough",
+    };
+    const area = search.get("area");
+    const timeout = window.setTimeout(() => {
+      setMounted(true);
+      if (search.get("topic") === "proof-of-funds") setGuideTopic("Proof of Funds guide");
+      if (area && areas[area]) {
+        setForm((previous) => ({ ...previous, area: areas[area], propertyType: "Condo" }));
+        setGuideTopic(`${areas[area]} rental guide`);
+      }
+    }, 0);
     const refresh = () => setExistingReference(getConfirmedLead());
     refresh();
     window.addEventListener(leadSessionEvent, refresh);
