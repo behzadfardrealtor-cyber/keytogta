@@ -27,8 +27,8 @@ export const metadata: Metadata = {
     images: [
       {
         url: `${siteUrl}/guarantor-lease-signing.jpg`,
-        width: 1200,
-        height: 630,
+        width: 1280,
+        height: 853,
         alt: "Close-up of a tenant signing a lease document held on a clipboard by another person",
       },
     ],

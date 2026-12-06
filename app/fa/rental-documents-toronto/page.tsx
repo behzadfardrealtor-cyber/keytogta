@@ -21,7 +21,7 @@ export const metadata: Metadata = {
     images: [{
       url: "https://www.keytogta.ca/hero-condo.jpg",
       width: 1200,
-      height: 630,
+      height: 682,
       alt: "راهنمای فارسی مدارک اجاره کاندو در تورنتو",
     }],
   },

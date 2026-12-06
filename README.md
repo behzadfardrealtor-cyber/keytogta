@@ -34,3 +34,9 @@ You can check out [the Next.js GitHub repository](https://github.com/vercel/next
 The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
 
 Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+
+## Release and distribution checks
+
+- Use the live sitemap for canonical paths. After a meaningful release, notify participating search engines about just the changed URLs: `node scripts/indexnow.mjs --dry-run /rent/vaughan`, then change the flag to `--submit`. This does not run during a build and does not prove indexing.
+- Check priority URLs in [Meta Sharing Debugger](https://developers.facebook.com/tools/debug/) before using them in posts. The crawler should receive the page title, description, URL and image in the initial HTML.
+- Tag links placed in social posts with `utm_source=instagram` or `utm_source=facebook`, `utm_medium=social` and a campaign that identifies the post topic. Use the corresponding guide as the destination. Review GA4 sessions, inquiry CTA clicks, form starts and confirmed lead events by source; reconcile actual inquiries in the CRM.

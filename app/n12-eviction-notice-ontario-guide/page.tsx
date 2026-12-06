@@ -28,7 +28,7 @@ export const metadata: Metadata = {
       {
         url: `${siteUrl}/hero-condo.jpg`,
         width: 1200,
-        height: 630,
+        height: 682,
         alt: "GTA apartment building affected by an N12 landlord's-own-use eviction notice",
       },
     ],

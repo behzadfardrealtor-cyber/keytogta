@@ -1,13 +1,18 @@
 import type { Metadata } from "next";
+import { socialMetadata } from "../lib/social-metadata";
 import Link from "next/link";
 import FooterSection from "../components/FooterSection";
 
 const pageUrl = "https://www.keytogta.ca/rental-guides";
 
+const title = "Toronto Renting Tips & GTA Rental Guides | Key to GTA";
+const description =
+  "Start with practical Toronto renting tips on timing, total costs, condo checks, documents, and lease basics. Explore GTA area and tenant-rights guides.";
+
 export const metadata: Metadata = {
-  title: "Toronto Renting Tips & GTA Rental Guides | Key to GTA",
-  description:
-    "Start with practical Toronto renting tips on timing, total costs, condo checks, documents, and lease basics. Explore GTA area and tenant-rights guides.",
+  title,
+  description,
+  ...socialMetadata({ title, description, url: pageUrl }),
   alternates: {
     canonical: pageUrl,
   },

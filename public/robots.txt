@@ -1,4 +1,14 @@
+# Public search and link preview crawlers use the same path rules.
 User-agent: *
+Allow: /
+Disallow: /api/
+Disallow: /pdfs/
+
+User-agent: facebookexternalhit
+User-agent: meta-webindexer
+User-agent: bingbot
+User-agent: DuckDuckBot
+User-agent: Claude-SearchBot
 Allow: /
 Disallow: /api/
 Disallow: /pdfs/

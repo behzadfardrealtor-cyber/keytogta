@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { socialMetadata } from "../lib/social-metadata";
 import Link from "next/link";
 import FooterSection from "../components/FooterSection";
 import { BROKERAGE_NAME } from "../lib/site-config";
@@ -16,14 +17,7 @@ export const metadata: Metadata = {
   alternates: {
     canonical: pageUrl,
   },
-  openGraph: {
-    title,
-    description,
-    url: pageUrl,
-    siteName: "KeyToGTA.ca",
-    type: "profile",
-    locale: "en_CA",
-  },
+  ...socialMetadata({ title, description, url: pageUrl, type: "profile" }),
 };
 
 const differentiators = [

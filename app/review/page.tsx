@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { socialMetadata } from "../lib/social-metadata";
 import Link from "next/link";
 
 const GOOGLE_REVIEW_LINK = "https://g.page/r/CTOtf7AXoY6rEAI/review";
@@ -46,10 +47,14 @@ const reviewCards = [
   },
 ];
 
+const title = "Leave a Review | Key to GTA";
+const description =
+  "Share feedback about your rental or real estate experience with Behzad Fard and Key to GTA.";
+
 export const metadata: Metadata = {
-  title: "Leave a Review | Key to GTA",
-  description:
-    "Share feedback about your rental or real estate experience with Behzad Fard and Key to GTA.",
+  title,
+  description,
+  ...socialMetadata({ title, description, url: "https://www.keytogta.ca/review" }),
   alternates: {
     canonical: "https://www.keytogta.ca/review",
   },

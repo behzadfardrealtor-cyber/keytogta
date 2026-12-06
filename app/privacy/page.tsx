@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { socialMetadata } from "../lib/social-metadata";
 import Link from "next/link";
 import FooterSection from "../components/FooterSection";
 
@@ -9,6 +10,7 @@ const description =
 export const metadata: Metadata = {
   title,
   description,
+  ...socialMetadata({ title, description, url: "https://www.keytogta.ca/privacy" }),
   alternates: {
     canonical: "https://www.keytogta.ca/privacy",
   },

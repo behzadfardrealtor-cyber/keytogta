@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { socialMetadata } from "../lib/social-metadata";
 import Link from "next/link";
 import FooterSection from "../components/FooterSection";
 
@@ -15,14 +16,7 @@ export const metadata: Metadata = {
   alternates: {
     canonical: pageUrl,
   },
-  openGraph: {
-    title,
-    description,
-    url: pageUrl,
-    siteName: "KeyToGTA.ca",
-    type: "article",
-    locale: "en_CA",
-  },
+  ...socialMetadata({ title, description, url: pageUrl, type: "article" }),
 };
 
 const structuredData = [
