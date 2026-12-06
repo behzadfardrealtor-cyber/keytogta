@@ -50,6 +50,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "yearly",
       priority: 0.3,
     },
+    {
+      url: BASE_URL + "/gta-rental-cost-calculator",
+      lastModified: "2026-12-06",
+    },
     ...areaSlugs.map((slug) => ({
       url: BASE_URL + "/rent/" + slug,
       changeFrequency: "weekly" as const,

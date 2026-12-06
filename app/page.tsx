@@ -157,7 +157,7 @@ export default function Home() {
               </a>
             </div>
             <p className="mt-3 text-sm text-[#17313A]/85">
-              Have a question first? <a href="#contact" className="font-semibold underline underline-offset-2">Contact Behzad directly</a>. No documents needed to start a conversation.
+              Have a question first? <a href="#contact" className="font-semibold underline underline-offset-2">Contact Behzad directly</a>. Comparing two places? <Link href="/gta-rental-cost-calculator" className="font-semibold text-[#215E56] underline underline-offset-2">Calculate your real rental costs</Link>.
             </p>
             <p className="mt-4 text-sm text-[#17313A]/72">
               راهنمای فارسی:{" "}

@@ -343,6 +343,10 @@ export default async function AreaPage({
             </div>
           )}
 
+          <p className="mt-5 max-w-3xl text-sm leading-6 text-[#17313A]/80">
+            Comparing actual listings? <Link href="/gta-rental-cost-calculator" className="font-semibold text-[#215E56] underline underline-offset-4">Add parking, utilities and moving costs before you choose.</Link>
+          </p>
+
           {page.neighbourhoods ? (
             <div className="mt-10">
               <h2 className="text-2xl font-bold">Neighbourhoods to know</h2>

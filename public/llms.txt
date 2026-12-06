@@ -12,6 +12,7 @@
 
 - [Homepage](https://www.keytogta.ca/): Request help with a condo or house search, or use the optional Rental Readiness tool.
 - [Rental Guides](https://www.keytogta.ca/rental-guides): Toronto renting tips, area guides, application checklists and tenant information.
+- [Toronto & GTA Rental Cost Calculator](https://www.keytogta.ca/gta-rental-cost-calculator): Compare two actual rental quotes by monthly and first-year costs, including parking, utilities, insurance and moving.
 - [About](https://www.keytogta.ca/about): Background on Behzad Fard and the Key to GTA approach to helping renters, buyers, and newcomers.
 - [Rental Documents Checklist Ontario](https://www.keytogta.ca/rental-documents/checklist-ontario): A practical checklist of documents Ontario renters typically need before applying (ID, employment letter, pay stubs, credit report, proof of funds), plus a free downloadable PDF checklist.
 - [Credit Score for Rental Applications in the GTA](https://www.keytogta.ca/credit-score-rental-application-gta): How credit history is used in rental screening and evidence that can help when a file is limited.
