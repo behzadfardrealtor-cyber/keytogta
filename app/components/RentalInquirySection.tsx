@@ -40,6 +40,7 @@ function validateInquiry(form: Inquiry) {
 }
 
 const control = "mt-2 min-h-12 w-full rounded-xl border border-[#C9D8D1] bg-white px-4 py-3 text-base text-[#17313A] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2F6F6B]";
+const calculatorTopic = "GTA Rental Cost Calculator";
 
 export default function RentalInquirySection() {
   const [mounted, setMounted] = useState(false);
@@ -53,6 +54,7 @@ export default function RentalInquirySection() {
   const [guideTopic, setGuideTopic] = useState<string | null>(null);
   const started = useRef(false);
   const active = useRef(false);
+  const attribution = guideTopic === calculatorTopic ? { inquiry_topic: "rental_cost" } : {};
 
   useEffect(() => {
     const search = new URLSearchParams(window.location.search);
@@ -64,7 +66,8 @@ export default function RentalInquirySection() {
     const timeout = window.setTimeout(() => {
       setMounted(true);
       if (search.get("topic") === "proof-of-funds") setGuideTopic("Proof of Funds guide");
-      if (area && areas[area]) {
+      if (search.get("topic") === "rental-cost") setGuideTopic(calculatorTopic);
+      if (area && Object.hasOwn(areas, area)) {
         setForm((previous) => ({ ...previous, area: areas[area], propertyType: "Condo" }));
         setGuideTopic(`${areas[area]} rental guide`);
       }
@@ -78,7 +81,7 @@ export default function RentalInquirySection() {
   function update(field: keyof Inquiry, value: string) {
     if (!started.current) {
       started.current = true;
-      trackEvent("form_start", { form_name: "rental_inquiry" });
+      trackEvent("form_start", { form_name: "rental_inquiry", ...attribution });
     }
     setForm((previous) => ({ ...previous, [field]: value }));
     setErrors((previous) => {
@@ -144,7 +147,7 @@ export default function RentalInquirySection() {
       await submitLead("rental_inquiry", payload);
       setSent(true);
       rememberConfirmedLead(leadId);
-      trackEvent("generate_lead", { lead_source: "inquiry_form", lead_type: "rental_inquiry", lead_id: leadId });
+      trackEvent("generate_lead", { lead_source: "inquiry_form", lead_type: "rental_inquiry", lead_id: leadId, ...attribution });
     } catch {
       setUnconfirmed(true);
       trackEvent("form_delivery_unconfirmed", { form_name: "rental_inquiry" });

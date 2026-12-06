@@ -194,6 +194,17 @@ export default function RentalGuidesPage() {
         </div>
       </section>
 
+      <section aria-labelledby="featured-renter-tool" className="px-6 pb-9">
+        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-4 rounded-3xl border border-[#CEDBD5] bg-[#E9F1ED] p-5 md:p-7">
+          <div>
+            <p className="text-xs font-bold uppercase tracking-wider text-[#215E56]">Free renter tool</p>
+            <h2 id="featured-renter-tool" className="mt-1 text-xl font-bold">What will the rental really cost?</h2>
+            <p className="mt-1 leading-7">Compare two quotes with parking, bills and moving costs included.</p>
+          </div>
+          <Link href="/gta-rental-cost-calculator" className="inline-flex min-h-12 items-center rounded-full bg-[#215E56] px-5 py-2 text-sm font-bold text-white hover:bg-[#17313A] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#215E56]">Open rental cost calculator →</Link>
+        </div>
+      </section>
+
       <section aria-labelledby="toronto-rental-tips" className="px-6 pb-16">
         <div className="mx-auto max-w-7xl rounded-[2rem] border border-[#E8E4DD] bg-white p-6 shadow-[0_18px_50px_rgba(23,49,58,.06)] md:p-10">
           <p className="text-sm font-semibold uppercase tracking-[0.18em] text-[#2F6F6B]">Start here</p>
