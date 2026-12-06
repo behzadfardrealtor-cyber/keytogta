@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import FooterSection from "../../components/FooterSection";
 import PageViewTracker from "../../components/PageViewTracker";
 import AreaInquiryLink from "../../components/AreaInquiryLink";
+import { socialMetadata } from "../../lib/social-metadata";
 
 type NeighbourhoodDetail = {
   name: string;
@@ -226,13 +227,19 @@ const areaPages: Record<string, AreaPageData> = {
   },
 };
 
+export const dynamicParams = false;
+
+export function generateStaticParams() {
+  return Object.keys(areaPages).map((area) => ({ area }));
+}
+
 export async function generateMetadata({
   params,
 }: {
   params: Promise<{ area: string }>;
 }): Promise<Metadata> {
   const { area } = await params;
-  const page = areaPages[area as keyof typeof areaPages];
+  const page = Object.hasOwn(areaPages, area) ? areaPages[area] : undefined;
 
   if (!page) {
     return {};
@@ -241,13 +248,13 @@ export async function generateMetadata({
   const title = page.metaTitle ?? page.title + " | Key to GTA";
   const description =
     page.metaDescription ?? page.intro + " " + (page.priceLabel ?? "Dated 2026 planning snapshot") + ": " + page.priceRange + ".";
+  const url = "https://www.keytogta.ca/rent/" + area;
 
   return {
     title,
     description,
-    alternates: {
-      canonical: "https://www.keytogta.ca/rent/" + area,
-    },
+    alternates: { canonical: url },
+    ...socialMetadata({ title, description, url, area }),
   };
 }
 
@@ -257,7 +264,7 @@ export default async function AreaPage({
   params: Promise<{ area: string }>;
 }) {
   const { area } = await params;
-  const page = areaPages[area as keyof typeof areaPages];
+  const page = Object.hasOwn(areaPages, area) ? areaPages[area] : undefined;
 
   if (!page) {
     notFound();
@@ -278,9 +285,11 @@ export default async function AreaPage({
 
       <section className="px-6 py-20">
         <div className="mx-auto max-w-6xl">
-          <p className="mb-4 text-sm font-semibold uppercase tracking-[0.35em] text-[#2F6F6B]">
-            GTA Rental Guide
-          </p>
+          <nav aria-label="Breadcrumb" className="mb-4 flex flex-wrap items-center gap-x-2 text-sm font-semibold text-[#2F6F6B]">
+            <Link href="/rental-guides" className="underline underline-offset-4">GTA Rental Guides</Link>
+            <span aria-hidden="true">/</span>
+            <span aria-current="page">{page.name}</span>
+          </nav>
 
           <h1 className="break-words text-5xl font-bold tracking-tight md:text-7xl">
             {page.title}

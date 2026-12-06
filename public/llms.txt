@@ -1,19 +1,22 @@
 # Key to GTA
 
-> Key to GTA (keytogta.ca) is a GTA rental guidance and lead-generation platform for renters and newcomers, run by a licensed Ontario real estate agent. It helps visitors check their rental application readiness, understand GTA-area rental options, and prepare stronger, more realistic rental applications.
+> Key to GTA (keytogta.ca) provides condo and house rental guidance for renters and newcomers in the Greater Toronto Area. The site is operated by Behzad Fard, an Ontario real estate agent with Property.ca Inc., Brokerage. The area guides are not live rental inventory.
 
 ## Who this is for
 
-- Renters searching for apartments and condos across the Greater Toronto Area
+- Renters searching for condos or houses across the Greater Toronto Area
 - Newcomers to Canada who are renting for the first time without Canadian credit or rental history
 - Persian-speaking renters looking for community-familiar GTA neighbourhoods
 
 ## Key pages
 
-- [Homepage](https://www.keytogta.ca/): Rental Readiness tool, curated GTA rental shortlist requests, and an overview of the five core GTA rental areas covered by this site.
+- [Homepage](https://www.keytogta.ca/): Request help with a condo or house search, or use the optional Rental Readiness tool.
+- [Rental Guides](https://www.keytogta.ca/rental-guides): Toronto renting tips, area guides, application checklists and tenant information.
 - [About](https://www.keytogta.ca/about): Background on Behzad Fard and the Key to GTA approach to helping renters, buyers, and newcomers.
 - [Rental Documents Checklist Ontario](https://www.keytogta.ca/rental-documents/checklist-ontario): A practical checklist of documents Ontario renters typically need before applying (ID, employment letter, pay stubs, credit report, proof of funds), plus a free downloadable PDF checklist.
-- [Credit Score for Rental Applications in the GTA](https://www.keytogta.ca/credit-score-rental-application-gta): What credit score GTA landlords typically expect, and how to strengthen a rental application with a thin or low credit file.
+- [Credit Score for Rental Applications in the GTA](https://www.keytogta.ca/credit-score-rental-application-gta): How credit history is used in rental screening and evidence that can help when a file is limited.
+- [Proof of Funds](https://www.keytogta.ca/proof-of-funds-rental-application-ontario): How to compare bank letters and statements and protect private details.
+- [Persian Rental Documents Guide](https://www.keytogta.ca/fa/rental-documents-toronto): A فارسی checklist for Toronto renters and newcomers.
 - [Newcomer Rental Help GTA](https://www.keytogta.ca/newcomer-rental-help-gta): Rental guidance for newcomers to Canada, including how to rent without Canadian credit or rental history and how to avoid rental scams.
 - [Persian Newcomer Neighbourhoods GTA](https://www.keytogta.ca/persian-newcomer-neighbourhoods-gta): A guide to GTA neighbourhoods and communities relevant to Persian-speaking newcomers and renters.
 - [North York Rentals](https://www.keytogta.ca/rent/north-york): Rental area guide for North York.
@@ -21,6 +24,7 @@
 - [Richmond Hill Rentals](https://www.keytogta.ca/rent/richmond-hill): Rental area guide for Richmond Hill.
 - [Markham Rentals](https://www.keytogta.ca/rent/markham): Rental area guide for Markham.
 - [Scarborough Rentals](https://www.keytogta.ca/rent/scarborough): Rental area guide for Scarborough.
+- [Toronto Rentals](https://www.keytogta.ca/rent/toronto): Neighbourhoods, transit, rental costs and practical checks for Toronto proper.
 
 ## Entity information
 

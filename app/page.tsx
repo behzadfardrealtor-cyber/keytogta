@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { socialMetadata } from "./lib/social-metadata";
 import Link from "next/link";
 import AreaGuidesSection from "./components/AreaGuidesSection";
 import ContactSection from "./components/ContactSection";
@@ -10,9 +11,14 @@ import RentalInquirySection from "./components/RentalInquirySection";
 import { LazyRentalReadinessSection, LazyReviewsSection } from "./components/LazySections";
 import ServicesSection from "./components/ServicesSection";
 
+const title = "Key to GTA | GTA Rental Shortlist & Rental Readiness Tool";
+const description =
+  "Find condo and house rentals in Toronto and the GTA with Behzad Fard. Get a tailored rental shortlist and guidance on preparing your application.";
+
 export const metadata: Metadata = {
-  title: "Key to GTA | GTA Rental Shortlist & Rental Readiness Tool",
-  description: "Find condo and house rentals in Toronto and the GTA with Behzad Fard. Get a tailored rental shortlist and guidance on preparing your application.",
+  title,
+  description,
+  ...socialMetadata({ title, description, url: "https://www.keytogta.ca" }),
   alternates: {
     canonical: "https://www.keytogta.ca",
   },
