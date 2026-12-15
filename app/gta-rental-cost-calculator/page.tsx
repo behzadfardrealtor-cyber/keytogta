@@ -1,13 +1,15 @@
+import "./visual.css";
 import type { Metadata } from "next";
 import Link from "next/link";
+import Image from "next/image";
 import FooterSection from "../components/FooterSection";
 import { socialMetadata } from "../lib/social-metadata";
 import RentalCostCalculator from "./RentalCostCalculator";
 
 const site = "https://www.keytogta.ca";
 const url = site + "/gta-rental-cost-calculator";
-const title = "Toronto & GTA Rental Cost Calculator | Compare Two Rentals";
-const description = "Compare the real cost of two Toronto or GTA condo and house rentals. Add parking, utilities, insurance and moving costs to see the monthly and first-year totals.";
+const title = "Toronto Rent Calculator: Compare Costs or Stay | Key to GTA";
+const description = "Compare two Toronto or GTA rentals with parking, utilities and moving costs. See what’s missing from the rent and when moving could pay off. No email required.";
 const link = "font-semibold text-[#215E56] underline underline-offset-4";
 
 export const metadata: Metadata = {
@@ -34,11 +36,12 @@ const exampleRows = [
   ["Estimated monthly total", "$2,535", "$2,480"],
   ["One-time setup and moving", "$600", "$800"],
   ["First 12 months", "$31,020", "$30,560"],
+  ["Gross annual income at 35% (monthly costs only)", "$86,914", "$85,029"],
 ];
 
 export default function RentalCostPage() {
   return (
-    <main className="min-h-screen bg-[#F7F7F2] text-[#17313A]">
+    <main className="rental-tool min-h-screen bg-[#F7F7F2] text-[#17313A]">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbs).replace(/</g, "\\u003c") }} />
       <header className="border-b border-[#E8E4DD] bg-white px-5 py-4">
         <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-2">
@@ -48,24 +51,31 @@ export default function RentalCostPage() {
           <Link href="/rental-guides" className={`${link} inline-flex min-h-11 items-center text-sm`}>All rental guides</Link>
         </div>
       </header>
-      <div className="mx-auto max-w-6xl px-4 pb-16 sm:px-6">
-        <section className="py-8 md:py-12">
-          <nav aria-label="Breadcrumb" className="mb-5 flex flex-wrap items-center gap-2 text-sm">
-            <Link href="/" className={link}>Home</Link><span aria-hidden="true">/</span>
-            <Link href="/rental-guides" className={link}>Rental Guides</Link><span aria-hidden="true">/</span>
-            <span aria-current="page">Cost calculator</span>
-          </nav>
-          <p className="text-sm font-semibold tracking-wide text-[#215E56]">KEY TO GTA · RENTER TOOLS</p>
-          <h1 className="mt-2 max-w-4xl text-4xl font-black tracking-tight md:text-6xl">Toronto &amp; GTA Rental Cost Calculator</h1>
-          <p className="mt-4 max-w-3xl text-lg leading-8">A rental with lower advertised rent can cost more once you add parking, utilities and insurance. Compare two condo or house quotes side by side, or work out the total for one rental. No email required.</p>
+      <div className="mx-auto max-w-5xl px-3 pb-16 sm:px-6">
+        <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-2 px-1 py-4 text-sm">
+          <Link href="/" className={link}>Home</Link><span aria-hidden="true">/</span>
+          <Link href="/rental-guides" className={link}>Rental Guides</Link><span aria-hidden="true">/</span>
+          <span aria-current="page">Rent calculator</span>
+        </nav>
+        <section className="rent-cover relative isolate mb-4 overflow-hidden rounded-[1.7rem] bg-[#123B40] text-white">
+          <Image src="/hero-toronto-aerial.jpg" alt="" fill sizes="(min-width:1024px) 980px, 100vw" className="object-cover object-center" priority />
+          <div aria-hidden="true" className="absolute inset-0 bg-linear-to-r from-[#102D35]/98 via-[#133C40]/85 to-[#14343B]/65 sm:to-[#14343B]/25" />
+          <div className="relative max-w-2xl px-5 py-6 sm:p-9">
+            <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#C9EBD9]">Toronto &amp; GTA · Renter tools</p>
+            <h1 className="mt-3 text-3xl font-bold tracking-tight sm:text-5xl">Toronto rent <span>calculator</span></h1>
+            <p className="mt-3 max-w-lg text-base leading-6 sm:text-lg">What’s the real monthly cost? Check one home, compare two, or see when moving could pay off.</p>
+            <p className="mt-4 text-sm font-semibold">Behzad Fard · Real Estate Agent<br />Property.ca Inc., Brokerage</p>
+          </div>
         </section>
 
         <RentalCostCalculator />
 
         <article className="mt-12 max-w-4xl space-y-10 leading-7">
           <section aria-labelledby="cost-example">
-            <h2 id="cost-example" className="text-2xl font-bold md:text-3xl">When the lower rent costs more</h2>
-            <p className="mt-3">In this illustrative example, Rental A advertises rent that is $125 lower. With parking and utilities added, Rental B costs $55 less per month and $460 less across the first 12 months, even though it costs more to move into. These are example quotes, not current GTA market prices.</p>
+            <h2 id="cost-example" className="text-2xl font-bold tracking-tight md:text-3xl">Can a $2,425 rental cost less than a $2,300 one?</h2>
+            <p className="mt-3">In this example, included parking helps Rental B cost $55 less per month. Even after $200 more in moving costs, B costs $460 less in the first year.</p>
+            <details className="mt-4 rounded-2xl border border-[#CEDBD5] bg-white px-4">
+              <summary className="cursor-pointer py-4 font-bold text-[#215E56]">See the 12-month rent comparison</summary>
             <table className="mt-5 w-full table-fixed border-collapse rounded-xl bg-white text-left text-sm sm:text-base">
               <caption className="sr-only">Example costs for two rentals, in Canadian dollars</caption>
               <thead>
@@ -79,17 +89,25 @@ export default function RentalCostPage() {
                 ))}
               </tbody>
             </table>
+            <p className="my-4 text-sm">The income figures are budgeting examples, not approval requirements. Moving costs are excluded from the income calculation. Sample costs only, not current market rents. Insurance and other fees are excluded. With the same rent but parking included, A would cost $1,400 less than B over a year.</p>
+            </details>
           </section>
-
           <section aria-labelledby="cost-checks">
-            <h2 id="cost-checks" className="text-2xl font-bold md:text-3xl">What to confirm before you compare</h2>
-            <ul className="mt-3 list-disc space-y-2 pl-6">
-              <li><strong>Recurring costs:</strong> Confirm which utilities are included, what parking and storage cost, and what you would pay for insurance or internet. Compare units using the features you would actually pay for.</li>
-              <li><strong>First year:</strong> The calculator multiplies the monthly total by 12 and adds the moving and setup costs you enter. It assumes the monthly costs stay the same for all 12 months.</li>
-              <li><strong>Move-in cash:</strong> Keep money due before move-in separate. Do not enter prepaid rent as another expense if that same month is already in the 12-month calculation. Refundable deposits should be budgeted separately, too.</li>
-              <li><strong>Unknown costs:</strong> Get a written breakdown before deciding. A blank optional field is treated as zero, so it can make a quote look cheaper while a bill is still unknown.</li>
-            </ul>
-            <p className="mt-4">For questions to ask at a showing, see <a className={link} href="https://www.cmhc-schl.gc.ca/consumers/renting-a-home/i-want-to-rent/visiting-the-rental-property">CMHC’s rental viewing guide</a> and the <Link className={link} href="/renting-condo-toronto-before-signing-lease">Key to GTA condo checklist</Link>.</p>
+            <h2 id="cost-checks" className="mb-3 text-2xl font-bold tracking-tight">Before you decide</h2>
+            <details className="border-b border-[#CEDBD5] pb-2">
+              <summary className="cursor-pointer py-3 font-bold">Which utilities are included in rent in Toronto?</summary>
+              <p>It depends on the lease. Ask about hydro (electricity), heat, water and internet separately. If heat and water are covered, enter only the bills you would pay. Parking may be separate, too.</p>
+              <p className="my-2">Check sections 5 and 6 in the <a className={link} href="https://www.ontario.ca/page/guide-ontarios-standard-lease">Ontario government’s standard lease guide</a>.</p>
+            </details>
+            <details className="border-b border-[#CEDBD5] pb-2">
+              <summary className="cursor-pointer py-3 font-bold">Should I move or stay if rent is lower elsewhere?</summary>
+              <p>At $55 less per month, you save $660 over a year. An $800 move would still leave you $140 behind after 12 months. Check your lease dates and any overlap separately.</p>
+            </details>
+            <details className="border-b border-[#CEDBD5] pb-2">
+              <summary className="cursor-pointer py-3 font-bold">How does the rent comparison calculator work?</summary>
+              <p>Each total is monthly rent plus entered recurring bills, multiplied by 12, plus moving and setup costs once. Rates are held flat. A blank is left out, not confirmed free. Avoid counting prepaid rent twice. Plan for refundable deposits separately.</p>
+              <p className="my-2">These figures compare housing costs only. They don’t assess your income, suggest an offer or predict a landlord’s decision. See the <Link className={link} href="/renting-condo-toronto-before-signing-lease">Toronto condo checklist</Link>.</p>
+            </details>
           </section>
 
           <section className="rounded-2xl border border-[#CEDBD5] bg-white p-5 sm:p-7" aria-labelledby="next-step">
@@ -101,7 +119,7 @@ export default function RentalCostPage() {
               <li><Link className={link} href="/rent/markham">Markham rental guide</Link></li>
               <li><Link className={link} href="/rental-documents/checklist-ontario">Rental documents checklist</Link></li>
             </ul>
-            <p className="mt-5 text-sm text-[#17313A]/75">Prepared by <Link className={link} href="/about">Behzad Fard</Link>, Real Estate Agent, brokered by Property.ca Inc., Brokerage.</p>
+
           </section>
         </article>
       </div>

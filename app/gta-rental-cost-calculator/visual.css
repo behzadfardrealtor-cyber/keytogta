@@ -1,0 +1,34 @@
+.rental-tool {
+  background:radial-gradient(ellipse 80% 620px at 50% 200px,#d9eee5,transparent),#f7f7f2;
+  font-variant-numeric:tabular-nums;
+}
+.rent-cover,.rent-result {box-shadow:0 14px 32px -18px #092b3780}
+.rent-cover h1 span,.rent-result h3 {color:#c1ffdd}
+.rent-cover h1,.rent-result h3 {letter-spacing:-.045em;text-wrap:balance}
+.rental-tool button {cursor:pointer}
+.rental-tool :is(button,input,summary,a):focus-visible {outline:3px solid #207965;outline-offset:3px}
+.rental-tool .rent-result :focus-visible {outline-color:#ffd791}
+.rental-tool #calculator {background:linear-gradient(140deg,#f0f8f4,#dcebe5);box-shadow:inset 0 1px white}
+.mode-choice {display:flex;align-items:center;justify-content:center;gap:7px;line-height:1.2}
+.mode-choice[aria-pressed=true] {background:linear-gradient(120deg,#12343e,#196154);box-shadow:0 3px 9px #103d3933}
+.mode-choice[aria-pressed=true] svg {color:#a5ffdd}
+.quote-panel {box-shadow:0 6px 16px -12px #11393159}
+.quote-panel>div:first-of-type {flex-wrap:wrap;min-height:44px}
+.quote-sum {margin-left:auto;text-align:right;font-size:15px;line-height:1.25;color:#176050}
+.quote-sum small {display:block;font-size:11px;font-weight:500;color:#48615c}
+.rent-result {background:radial-gradient(ellipse at 100% 0,#176457,transparent 52%),linear-gradient(140deg,#123a41,#102934)}
+.rent-split {display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;font-size:14px;margin-top:18px}
+.rent-split div {width:100%;background:#ffc987;border-radius:12px;overflow:hidden}
+.rent-split span {display:block;background:#84edcd;height:12px}
+.rent-split p:first-of-type {color:#a5ffdd}
+.rent-split p:last-child {color:#ffdaab}
+@media(max-width:600px){
+  .mode-choice {flex-direction:column;font-size:12px}
+  .rent-result {padding:16px}
+}
+@media(prefers-reduced-motion:no-preference){
+  .rental-tool button:active {transform:scale(.98)}
+}
+.income-guide {display:grid;gap:2px;padding:12px 14px;margin:12px 0;border-radius:14px;background:#ddf8eb;color:#123941;font-size:14px;font-weight:600}
+.income-guide strong {font-size:clamp(24px,4vw,32px);letter-spacing:-.035em}
+.income-guide span:last-child {font-size:12px;font-weight:400}
