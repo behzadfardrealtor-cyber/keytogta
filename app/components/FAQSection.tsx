@@ -7,9 +7,9 @@ const faqs = [
       "Not always, but having your application, ID, pay stubs, employment letter, and Equifax report ready helps you move faster when the right unit appears.",
   },
   {
-    question: "Why review my profile first?",
+    question: "What should I share before booking a viewing?",
     answer:
-      "It helps avoid wasting time on units where the landlord may not approve the application based on income, credit, move-in date, or missing documents.",
+      "Tell me your budget, move-in date and what you need in a home so I can narrow the shortlist before we book viewings.",
   },
   {
     question: "Can you help in different GTA areas?",
@@ -26,7 +26,7 @@ const faqs = [
   {
     question: "What are my rights as a tenant in Ontario?",
     answer:
-      "Rent increases, deposits, and landlord entry are all covered by provincial rules - including the 2026 rent increase guideline and which units are exempt from it.",
+      "For most rent-controlled homes, the guideline is 2.1% for increases effective in 2026 and 1.9% in 2027. The timing, notice and any exemption matter.",
     href: "/ontario-tenant-rights-gta",
     linkLabel: "Read the full Ontario tenant rights guide",
   },

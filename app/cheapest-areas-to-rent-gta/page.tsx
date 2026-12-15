@@ -614,6 +614,7 @@ export default function CheapestAreasToRentGTAPage() {
           <h2 className="max-w-4xl text-3xl font-bold md:text-5xl">
             What can you actually get for $1,000 or $1,500?
           </h2>
+          <p className="mt-5 max-w-3xl leading-7">Already have two listings? <Link href="/gta-rental-cost-calculator" className="font-bold text-[#215E56] underline underline-offset-4">Compare monthly and move-in costs</Link> before choosing the cheaper area.</p>
 
           <div className="mt-10 grid gap-5 md:grid-cols-2">
             <article className="rounded-[2rem] bg-[#F7F7F2] p-6">
@@ -657,23 +658,8 @@ export default function CheapestAreasToRentGTAPage() {
             Negotiating rent at renewal in today&apos;s market
           </h2>
           <p className="mt-5 max-w-3xl leading-8 text-[#17313A]/72">
-            This works differently depending on who owns your unit. If
-            you&apos;re renting an individually-owned condo or a house, the
-            landlord is usually one person carrying a mortgage on that
-            specific unit - and with rents down across most of these markets,
-            there&apos;s more room than in 2022-2023 to ask for a smaller
-            increase, or to hold flat, especially if you can point to
-            comparable current listings in your own building. Ontario&apos;s
-            2026 rent increase guideline caps increases at 2.1% for
-            rent-controlled units, which gives you a concrete number to
-            negotiate from - see our{" "}
-            <Link
-              href="/ontario-tenant-rights-gta"
-              className="text-[#2F6F6B] underline underline-offset-2 hover:text-[#17313A]"
-            >
-              Ontario tenant rights guide
-            </Link>{" "}
-            for how that guideline actually applies.
+            Compare recent leases for similar homes in your building, including parking and utilities. For most rent-controlled homes the guideline is 2.1% for increases effective in 2026 and 1.9% in 2027. Use our{" "}
+            <Link href="/toronto-rent-increase-2027" className="font-semibold underline">2027 stay-or-move example</Link> to see how moving costs change the comparison.
           </p>
           <p className="mt-4 max-w-3xl leading-8 text-[#17313A]/72">
             If you&apos;re in a large purpose-built rental building with an

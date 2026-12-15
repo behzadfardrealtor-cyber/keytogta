@@ -151,7 +151,7 @@ export default function RentalReadinessForm({
         <form
           noValidate
           onSubmit={step === 1 ? onContinue : handleSubmit}
-          aria-label="Rental search request"
+          aria-label="Rental search request" data-clarity-mask="true"
           className="order-first rounded-[2rem] bg-white p-6 text-[#17313A] shadow-[0_18px_60px_rgba(23,49,58,.10)] md:p-8 lg:order-last"
         >
           <h3 className="mb-3 text-2xl font-bold">Get a detailed readiness report</h3>

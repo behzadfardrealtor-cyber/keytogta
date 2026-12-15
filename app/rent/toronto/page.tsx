@@ -438,7 +438,8 @@ export default function TorontoRentalGuidePage() {
             These are starting points, not a cheapest-to-priciest ranking.
             For a real budget comparison, use available listings with the same
             bedroom count and housing type, and include utilities, parking,
-            location and lease terms in the total cost.
+            location and lease terms in the total cost.{" "}
+            <Link href="/gta-rental-cost-calculator" className="font-bold text-[#215E56] underline underline-offset-4">Compare two Toronto rentals with parking and bills</Link>.
           </p>
         </div>
       </section>

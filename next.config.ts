@@ -50,6 +50,9 @@ const nextConfig: NextConfig = {
 };
 
 export default withSentryConfig(nextConfig, {
+  telemetry: false,
+  sourcemaps: { disable: true },
+  release: { create: false, finalize: false },
   org: "key-to-gta",
   project: "keytogta",
   // authToken is read from the SENTRY_AUTH_TOKEN env var (.env.sentry-build-plugin

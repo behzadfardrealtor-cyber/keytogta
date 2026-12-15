@@ -10,14 +10,14 @@ export default function FooterSection({ variant = "dark" }: FooterSectionProps) 
     ? "border-t border-[#E8E4DD] px-6 py-8"
     : "border-t border-white/12 px-6 py-8";
   const primaryTextClassName = isLight
-    ? "mx-auto flex max-w-7xl flex-col gap-3 text-sm text-[#17313A]/58 md:flex-row md:items-center md:justify-between"
-    : "mx-auto flex max-w-7xl flex-col gap-3 text-sm text-white/50 md:flex-row md:items-center md:justify-between";
+    ? "mx-auto flex max-w-7xl flex-col gap-3 text-sm text-[#17313A]/80 md:flex-row md:items-center md:justify-between"
+    : "mx-auto flex max-w-7xl flex-col gap-3 text-sm text-white/75 md:flex-row md:items-center md:justify-between";
   const secondaryTextClassName = isLight
-    ? "mx-auto mt-3 max-w-7xl text-sm text-[#17313A]/58"
-    : "mx-auto mt-3 max-w-7xl text-sm text-white/50";
+    ? "mx-auto mt-3 max-w-7xl text-sm text-[#17313A]/80"
+    : "mx-auto mt-3 max-w-7xl text-sm text-white/75";
   const disclosureClassName = isLight
     ? "mx-auto mt-4 max-w-7xl text-xs leading-relaxed text-[#17313A]/62"
-    : "mx-auto mt-4 max-w-7xl text-xs leading-relaxed text-white/55";
+    : "mx-auto mt-4 max-w-7xl text-xs leading-relaxed text-white/75";
   const linkClassName = isLight
     ? "underline underline-offset-2 hover:text-[#2F6F6B]"
     : "underline underline-offset-2 hover:text-white/60";

@@ -12,6 +12,7 @@ const areaSlugs = [
 ];
 
 const contentPages = [
+  "toronto-rent-increase-2027",
   "rental-guides",
   "renting-condo-toronto-before-signing-lease",
   "rental-documents/checklist-ontario",
@@ -52,7 +53,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     {
       url: BASE_URL + "/gta-rental-cost-calculator",
-      lastModified: "2026-12-06",
+      lastModified: "2026-12-13",
     },
     ...areaSlugs.map((slug) => ({
       url: BASE_URL + "/rent/" + slug,

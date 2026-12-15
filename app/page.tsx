@@ -11,9 +11,9 @@ import RentalInquirySection from "./components/RentalInquirySection";
 import { LazyRentalReadinessSection, LazyReviewsSection } from "./components/LazySections";
 import ServicesSection from "./components/ServicesSection";
 
-const title = "Key to GTA | GTA Rental Shortlist & Rental Readiness Tool";
+const title = "Toronto & GTA Condo and House Rentals | Key to GTA";
 const description =
-  "Find condo and house rentals in Toronto and the GTA with Behzad Fard. Get a tailored rental shortlist and guidance on preparing your application.";
+  "Compare rental costs, explore Toronto and GTA neighbourhoods, or ask Behzad Fard for a condo or house shortlist based on your budget and move-in date.";
 
 export const metadata: Metadata = {
   title,
@@ -89,7 +89,7 @@ export default function Home() {
         className="pointer-events-none fixed inset-x-0 bottom-0 z-0 h-1/2 bg-gradient-to-t from-[#F7F7F2]/80 via-[#F7F7F2]/42 to-transparent"
       />
       <div className="relative z-10">
-      <header className="sticky top-0 z-50 border-b border-[#E8E4DD] bg-white/88 px-6 py-5 backdrop-blur-xl">
+      <header className="sticky top-0 z-50 border-b border-[#E8E4DD] bg-white/95 px-4 py-3 sm:px-6 sm:py-4 backdrop-blur-xl">
         <div className="mx-auto flex max-w-7xl items-center justify-between">
           <Link href="/" className="flex items-center gap-3">
             <span className="flex h-10 w-10 items-center justify-center rounded-xl border border-[#2F6F6B]/20 bg-[#DCE8E3] text-base font-bold text-[#17313A] shadow-[inset_0_1px_0_rgba(255,255,255,0.80),0_12px_28px_rgba(23,49,58,0.08)]">
@@ -100,7 +100,7 @@ export default function Home() {
             </span>
           </Link>
 
-          <nav className="hidden items-center gap-3 text-xs text-[#17313A]/72 md:flex lg:gap-7 lg:text-sm">
+          <nav className="hidden items-center gap-3 text-xs text-[#17313A]/72 lg:flex lg:gap-7 lg:text-sm">
             <a href="#areas" className="hover:text-[#17313A]">Areas</a>
             <a href="#process" className="hover:text-[#17313A]">Process</a>
             <a href="#services" className="hover:text-[#17313A]">Services</a>
@@ -113,7 +113,7 @@ export default function Home() {
             href="#rental-inquiry"
             className="rounded-full bg-[#2F6F6B] px-4 py-2.5 text-xs font-semibold text-white shadow-[0_16px_34px_rgba(47,111,107,.20)] transition hover:scale-[1.03] hover:bg-[#17313A] lg:px-6 lg:py-3 lg:text-sm"
           >
-            Request Rental Options →
+            <span className="sm:hidden">Ask Behzad →</span><span className="hidden sm:inline">Request Rental Options →</span>
           </a>
         </div>
       </header>
@@ -131,14 +131,14 @@ export default function Home() {
             </div>
 
             <h1 className="max-w-4xl text-4xl font-black leading-[0.95] tracking-[-0.05em] md:text-5xl lg:text-5xl xl:text-5xl 2xl:text-6xl">
-              Stop scrolling. Get a GTA rental shortlist{" "}
+              Find a Toronto or GTA rental{" "}
               <span className="text-[#2F6F6B]">
-                that actually fits.
+                that fits your budget.
               </span>
             </h1>
 
             <p className="mt-3 max-w-2xl text-base leading-6 text-[#17313A]/72 md:text-lg">
-              Tell me what you&apos;re looking for. I hand-pick rentals that fit you and send them over, so you don&apos;t have to search the whole market yourself. You pick, I do the legwork.
+              Tell me your area and move-in date. I’ll shortlist condos or houses, help you compare the monthly costs and arrange viewings for the places you like.
             </p>
 
             <div className="mt-4 flex flex-col items-stretch gap-3 sm:flex-row sm:items-center">
@@ -157,7 +157,7 @@ export default function Home() {
               </a>
             </div>
             <p className="mt-3 text-sm text-[#17313A]/85">
-              Have a question first? <a href="#contact" className="font-semibold underline underline-offset-2">Contact Behzad directly</a>. Comparing two places? <Link href="/gta-rental-cost-calculator" className="font-semibold text-[#215E56] underline underline-offset-2">Calculate your real rental costs</Link>.
+              Have a question first? <a href="#contact" className="font-semibold underline underline-offset-2">Contact Behzad directly</a>. Need a checklist? <Link href="/rental-guides" className="font-semibold text-[#215E56] underline underline-offset-2">Browse rental guides</Link>.
             </p>
             <p className="mt-4 text-sm text-[#17313A]/72">
               راهنمای فارسی:{" "}
@@ -166,38 +166,15 @@ export default function Home() {
               </Link>
             </p>
 
-            <div className="mt-5 hidden gap-3 sm:grid sm:grid-cols-3">
-              <div className="glass-card rounded-2xl p-4">
-                <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#2F6F6B]">01</p>
-                <h2 className="mt-2 font-bold">Profile Review</h2>
-                <p className="text-sm text-[#17313A]/58">Know where you stand</p>
+            <Link href="/gta-rental-cost-calculator" className="group mt-5 block rounded-3xl bg-[#17313A] p-5 text-white shadow-lg focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#215E56]">
+              <span className="text-xs font-bold uppercase tracking-widest text-[#B8DFD0]">Compare two rentals · Example</span>
+              <h2 className="mt-2 text-xl font-bold">Can $2,425 rent cost less than $2,300?</h2>
+              <div className="mt-4 grid gap-2 text-sm tabular-nums">
+                <div className="flex flex-wrap justify-between gap-1"><span>$2,300 + $155 parking + $80 bills</span><strong>$2,535/mo</strong></div>
+                <div className="flex flex-wrap justify-between gap-1 text-[#B8DFD0]"><span>$2,425 incl. parking + $55 bills</span><strong>$2,480/mo</strong></div>
               </div>
-              <div className="glass-card rounded-2xl p-4">
-                <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#2F6F6B]">02</p>
-                <h2 className="mt-2 font-bold">Area Plan</h2>
-                <p className="text-sm text-[#17313A]/58">Focus on realistic areas</p>
-              </div>
-              <div className="glass-card rounded-2xl p-4">
-                <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#2F6F6B]">03</p>
-                <h2 className="mt-2 font-bold">Application Path</h2>
-                <p className="text-sm text-[#17313A]/58">Prepare before applying</p>
-              </div>
-            </div>
-
-            <div className="glass-card mt-3 hidden rounded-2xl p-4 lg:grid lg:grid-cols-3 lg:gap-3">
-              <div>
-                <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#2F6F6B]">Private</p>
-                <p className="mt-1 text-sm font-semibold text-[#17313A]">Readiness clarity</p>
-              </div>
-              <div>
-                <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#2F6F6B]">Focused</p>
-                <p className="mt-1 text-sm font-semibold text-[#17313A]">GTA area strategy</p>
-              </div>
-              <div>
-                <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#2F6F6B]">Prepared</p>
-                <p className="mt-1 text-sm font-semibold text-[#17313A]">Application path</p>
-              </div>
-            </div>
+              <p className="mt-4 border-t border-white/20 pt-3 text-sm">The second saves $55 a month. <span className="font-bold underline underline-offset-4 group-hover:text-[#B8DFD0]">Compare your numbers →</span></p>
+            </Link>
           </div>
 
           <div className="grid gap-4">
@@ -245,6 +222,7 @@ export default function Home() {
         </div>
 
         <LazyReviewsSection />
+        <p className="relative mx-auto mt-4 max-w-7xl text-sm">Worked with Behzad? <Link href="/review" className="font-semibold text-[#215E56] underline underline-offset-4">Share your experience</Link></p>
       </section>
 
       <RentalInquirySection />

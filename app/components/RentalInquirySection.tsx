@@ -54,7 +54,9 @@ export default function RentalInquirySection() {
   const [guideTopic, setGuideTopic] = useState<string | null>(null);
   const started = useRef(false);
   const active = useRef(false);
-  const attribution = guideTopic === calculatorTopic ? { inquiry_topic: "rental_cost" } : {};
+  const attribution = guideTopic === calculatorTopic ? { inquiry_topic: "rental_cost" }
+    : guideTopic === "Proof of Funds guide" ? { inquiry_topic: "proof_of_funds" }
+    : guideTopic ? { inquiry_topic: "area_guide" } : {};
 
   useEffect(() => {
     const search = new URLSearchParams(window.location.search);
@@ -68,7 +70,7 @@ export default function RentalInquirySection() {
       if (search.get("topic") === "proof-of-funds") setGuideTopic("Proof of Funds guide");
       if (search.get("topic") === "rental-cost") setGuideTopic(calculatorTopic);
       if (area && Object.hasOwn(areas, area)) {
-        setForm((previous) => ({ ...previous, area: areas[area], propertyType: "Condo" }));
+        setForm((previous) => ({ ...previous, area: areas[area] }));
         setGuideTopic(`${areas[area]} rental guide`);
       }
     }, 0);
@@ -100,7 +102,17 @@ export default function RentalInquirySection() {
     const nextErrors = validateInquiry(form);
     if (Object.keys(nextErrors).length) {
       setErrors(nextErrors);
-      trackEvent("form_validation_error", { form_name: "rental_inquiry", invalid_fields: Object.keys(nextErrors).join(",") });
+      const target = event.currentTarget;
+      requestAnimationFrame(() => {
+        const first = target.querySelector<HTMLElement>('[aria-invalid="true"]');
+        if (first) {
+          const group = first.closest("details");
+          if (group) group.open = true;
+          first.focus();
+          first.scrollIntoView({ block: "center" });
+        }
+      });
+      trackEvent("form_validation_error", { form_name: "rental_inquiry", invalid_fields: Object.keys(nextErrors).join(","), ...attribution });
       return;
     }
 
@@ -143,14 +155,14 @@ export default function RentalInquirySection() {
     };
 
     try {
-      trackEvent("form_submit_attempt", { form_name: "rental_inquiry" });
+      trackEvent("form_submit_attempt", { form_name: "rental_inquiry", ...attribution });
       await submitLead("rental_inquiry", payload);
       setSent(true);
       rememberConfirmedLead(leadId);
       trackEvent("generate_lead", { lead_source: "inquiry_form", lead_type: "rental_inquiry", lead_id: leadId, ...attribution });
     } catch {
       setUnconfirmed(true);
-      trackEvent("form_delivery_unconfirmed", { form_name: "rental_inquiry" });
+      trackEvent("form_delivery_unconfirmed", { form_name: "rental_inquiry", ...attribution });
     } finally {
       active.current = false;
       setSending(false);
@@ -162,9 +174,9 @@ export default function RentalInquirySection() {
       <div className="mx-auto grid max-w-7xl gap-8 rounded-[2rem] border border-[#E8E4DD] bg-[#DCE8E3]/85 p-6 shadow-[0_20px_60px_rgba(23,49,58,.08)] md:p-10 lg:grid-cols-[0.8fr_1.2fr] lg:items-start">
         <div>
           <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#2F6F6B]">Option 1 · Ask for rental help</p>
-          <h2 className="mt-4 text-3xl font-black leading-tight md:text-4xl">Tell Behzad what you need</h2>
-          <p className="mt-5 leading-7 text-[#17313A]/80">Share your area, timing, and the kind of condo or house you want. Behzad will review your request personally and discuss possible next steps with you.</p>
-          <p className="mt-4 text-sm leading-6 text-[#17313A]/80">Choose this for a personal reply about your rental search. No credit score, income details, or document uploads are needed. An international phone number is welcome, and you can use email instead.</p>
+          <h2 className="mt-4 text-3xl font-black leading-tight md:text-4xl">Get a rental shortlist</h2>
+          <p className="mt-5 leading-7 text-[#17313A]/80">Tell me where and when you want to move. If you have a listing in mind, add its address in the optional question box.</p>
+          <p className="mt-4 text-sm leading-6 text-[#17313A]/80">I’ll reply by email or phone. You don’t need a credit score, proof of income or documents to start.</p>
           {guideTopic && <p className="mt-4 rounded-xl border border-[#2F6F6B]/25 bg-white/80 p-4 text-sm leading-6">Coming from the {guideTopic}? Mention your question in the optional box. Do not send financial documents with this first request.</p>}
           <a href="#rental-match" className="mt-6 inline-block font-semibold text-[#246860] underline underline-offset-4">Want a detailed readiness report instead? Use the optional two-step tool.</a>
         </div>
@@ -188,7 +200,7 @@ export default function RentalInquirySection() {
               <a className="mt-3 inline-block font-semibold underline" href={`mailto:behzadfard.realtor@gmail.com?subject=Rental%20inquiry%20${encodeURIComponent(reference)}`}>Email Behzad</a>
             </div>
           ) : (
-            <form noValidate onSubmit={submit} aria-label="Short rental inquiry">
+            <form data-clarity-mask="true" noValidate onSubmit={submit} aria-label="Short rental inquiry">
               <p className="text-sm text-[#17313A]/75">Fields marked * are required. Provide at least one way to reply.</p>
               {Object.keys(errors).length > 0 && (
                 <div role="alert" className="mt-4 rounded-xl border border-red-300 bg-red-50 p-4 text-sm text-red-800">
@@ -226,6 +238,10 @@ export default function RentalInquirySection() {
                 <label className="block text-sm font-semibold">Phone (including international)
                   <input className={control} type="tel" inputMode="tel" autoComplete="tel" maxLength={30} placeholder="+1 647 555 1234" value={form.phone} aria-invalid={Boolean(errors.phone || errors.contact)} onChange={(e) => update("phone", e.target.value)} />
                 </label>
+              </div>
+              <details className="mt-5 rounded-xl border border-[#C9D8D1] p-4">
+                <summary className="cursor-pointer text-sm font-bold text-[#215E56]">Add budget, bedrooms, parking or a question (optional)</summary>
+                <div className="mt-3 grid gap-4 md:grid-cols-2">
                 <label className="block text-sm font-semibold">Max monthly rent (CAD)
                   <input className={control} type="number" inputMode="numeric" min="1" placeholder="Optional" value={form.budget} aria-invalid={Boolean(errors.budget)} onChange={(e) => update("budget", e.target.value)} />
                 </label>
@@ -242,7 +258,8 @@ export default function RentalInquirySection() {
                 <label className="block text-sm font-semibold md:col-span-2">Anything else Behzad should know?
                   <textarea className={control} rows={3} maxLength={300} value={form.question} onChange={(e) => update("question", e.target.value)} placeholder="A question about your search, timing, or documents" />
                 </label>
-              </div>
+                </div>
+              </details>
               <p className="mt-5 text-sm leading-6 text-[#17313A]/70">Behzad uses these details to review and reply to your rental request. This does not subscribe you to marketing. Please don&apos;t include ID, bank statements, or credit reports. <a href="/privacy" className="font-semibold underline underline-offset-2">Privacy Policy</a></p>
               <button type="submit" disabled={!mounted || sending} className="mt-5 min-h-14 w-full rounded-2xl bg-[#2F6F6B] px-6 py-4 text-base font-bold text-white hover:bg-[#17313A] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#2F6F6B] disabled:opacity-60">
                 {!mounted ? "Loading..." : sending ? "Sending..." : "Send my rental request"}

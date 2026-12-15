@@ -129,6 +129,11 @@ const guideGroups = [
       "Use these guides to understand common Ontario rental rules before you make decisions.",
     guides: [
       {
+        href: "/toronto-rent-increase-2027",
+        title: "Toronto rent increases in 2027: stay or move?",
+        description: "Check a notice, estimate next year’s rent and find the price that makes a move worthwhile.",
+      },
+      {
         href: "/ontario-tenant-rights-gta",
         title: "Ontario Tenant Rights for GTA Renters",
         description:
@@ -199,7 +204,7 @@ export default function RentalGuidesPage() {
           <div>
             <p className="text-xs font-bold uppercase tracking-wider text-[#215E56]">Free renter tool</p>
             <h2 id="featured-renter-tool" className="mt-1 text-xl font-bold">What will the rental really cost?</h2>
-            <p className="mt-1 leading-7">Compare two quotes with parking, bills and moving costs included.</p>
+            <p className="mt-1 leading-7">Compare parking, bills and moving costs. See which rental costs less for your planned stay.</p>
           </div>
           <Link href="/gta-rental-cost-calculator" className="inline-flex min-h-12 items-center rounded-full bg-[#215E56] px-5 py-2 text-sm font-bold text-white hover:bg-[#17313A] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#215E56]">Open rental cost calculator →</Link>
         </div>
