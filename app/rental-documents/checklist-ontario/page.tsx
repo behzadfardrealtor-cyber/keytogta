@@ -8,7 +8,7 @@ import PageViewTracker from "../../components/PageViewTracker";
 const siteUrl = "https://www.keytogta.ca";
 const pagePath = "/rental-documents/checklist-ontario";
 const pageUrl = `${siteUrl}${pagePath}`;
-const title = "Rental Documents Checklist Ontario (2026) | KeyToGTA.ca";
+const title = "Ontario Rental Application Documents: A Practical Checklist";
 const description =
   "A practical Ontario rental documents checklist for GTA renters and newcomers: ID, employment letter, pay stubs, credit report, proof of funds and tips.";
 

@@ -83,6 +83,7 @@ export default function ProofOfFundsRentalApplicationPage() {
           <p className="mb-4 text-sm font-bold uppercase tracking-[0.16em] text-[#2F6F6B]">
             Ontario rental applications
           </p>
+          <p className="mb-5 text-sm">Choosing where to rent? <Link href="/rent/vaughan" className={linkClass}>Compare Vaughan rentals</Link>{" · "}<Link href="/rent/markham" className={linkClass}>Compare Markham rentals</Link></p>
           <h1 className="text-4xl font-black leading-tight tracking-tight md:text-5xl">
             Proof of funds for an Ontario rental application: what to show safely
           </h1>
