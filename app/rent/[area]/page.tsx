@@ -1,3 +1,4 @@
+import RentalContact from "../../components/RentalContact";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -283,7 +284,7 @@ export default async function AreaPage({
         </div>
       </header>
 
-      <section className="px-6 py-20">
+      <section className="px-5 py-10 md:px-6 md:py-16">
         <div className="mx-auto max-w-6xl">
           <nav aria-label="Breadcrumb" className="mb-4 flex flex-wrap items-center gap-x-2 text-sm font-semibold text-[#2F6F6B]">
             <Link href="/rental-guides" className="underline underline-offset-4">GTA Rental Guides</Link>
@@ -291,13 +292,21 @@ export default async function AreaPage({
             <span aria-current="page">{page.name}</span>
           </nav>
 
-          <h1 className="break-words text-5xl font-bold tracking-tight md:text-7xl">
+          <h1 className="break-words text-4xl font-bold tracking-tight md:text-6xl">
             {page.title}
           </h1>
 
           <p className="mt-6 max-w-3xl text-lg leading-8 text-[#17313A]/72">
             {page.intro}
           </p>
+
+          <section aria-label="Rental help" className="my-7 max-w-3xl border-y border-[#2F6F6B]/25 py-6">
+            <h2 className="text-2xl font-bold tracking-tight">Which {page.name} rentals fit your budget?</h2>
+            <p className="mb-4 mt-2 leading-7">Tell me your rent limit and move-in date. I’ll look for condos or houses that fit and flag whether parking and utilities are included.</p>
+            <AreaInquiryLink area={area} areaName={page.name} placement="hero" />
+            <p className="mt-5 text-sm leading-6">Already found a place? Send me the link or address. I’ll check availability and help arrange a viewing.</p>
+            <RentalContact areaName={page.name} source={`/rent/${area}`} />
+          </section>
 
           <p className="mt-4 max-w-3xl text-sm leading-6 text-[#17313A]/68">
             Before you apply, see our{" "}

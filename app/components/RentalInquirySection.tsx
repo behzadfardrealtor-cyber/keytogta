@@ -56,7 +56,7 @@ export default function RentalInquirySection() {
   const active = useRef(false);
   const attribution = guideTopic === calculatorTopic ? { inquiry_topic: "rental_cost" }
     : guideTopic === "Proof of Funds guide" ? { inquiry_topic: "proof_of_funds" }
-    : guideTopic ? { inquiry_topic: "area_guide" } : {};
+    : guideTopic ? { inquiry_topic: "area_guide", source_guide: guideTopic } : {};
 
   useEffect(() => {
     const search = new URLSearchParams(window.location.search);
@@ -177,7 +177,7 @@ export default function RentalInquirySection() {
           <h2 className="mt-4 text-3xl font-black leading-tight md:text-4xl">Get a rental shortlist</h2>
           <p className="mt-5 leading-7 text-[#17313A]/80">Tell me where and when you want to move. If you have a listing in mind, add its address in the optional question box.</p>
           <p className="mt-4 text-sm leading-6 text-[#17313A]/80">I’ll reply by email or phone. You don’t need a credit score, proof of income or documents to start.</p>
-          {guideTopic && <p className="mt-4 rounded-xl border border-[#2F6F6B]/25 bg-white/80 p-4 text-sm leading-6">Coming from the {guideTopic}? Mention your question in the optional box. Do not send financial documents with this first request.</p>}
+          {guideTopic && <p className="mt-4 rounded-xl border border-[#2F6F6B]/25 bg-white/80 p-4 text-sm leading-6">{attribution.inquiry_topic === "area_guide" ? "For a shortlist, include your rent limit and any must-haves below." : "Add your question below. Please leave out personal financial details."}</p>}
           <a href="#rental-match" className="mt-6 inline-block font-semibold text-[#246860] underline underline-offset-4">Want a detailed readiness report instead? Use the optional two-step tool.</a>
         </div>
 
@@ -239,7 +239,7 @@ export default function RentalInquirySection() {
                   <input className={control} type="tel" inputMode="tel" autoComplete="tel" maxLength={30} placeholder="+1 647 555 1234" value={form.phone} aria-invalid={Boolean(errors.phone || errors.contact)} onChange={(e) => update("phone", e.target.value)} />
                 </label>
               </div>
-              <details className="mt-5 rounded-xl border border-[#C9D8D1] p-4">
+              <details key={guideTopic ?? "default"} open={Boolean(guideTopic)} className="mt-5 rounded-xl border border-[#C9D8D1] p-4">
                 <summary className="cursor-pointer text-sm font-bold text-[#215E56]">Add budget, bedrooms, parking or a question (optional)</summary>
                 <div className="mt-3 grid gap-4 md:grid-cols-2">
                 <label className="block text-sm font-semibold">Max monthly rent (CAD)

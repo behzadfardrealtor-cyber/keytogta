@@ -1,3 +1,4 @@
+import RentalContact from "../components/RentalContact";
 import type { Metadata } from "next";
 import { socialMetadata } from "../lib/social-metadata";
 import Link from "next/link";
@@ -99,8 +100,9 @@ export default function ProofOfFundsRentalApplicationPage() {
             >
               Ask Behzad about my rental application
             </GuideInquiryLink>
-            <span className="text-sm text-[#17313A]/80">A short request. No bank statements or credit report needed.</span>
+            <span className="text-sm text-[#17313A]/80">Describe what the landlord asked for. Please leave out account numbers, statements and ID.</span>
           </div>
+          <RentalContact source={pagePath} />
           <p className="mt-5 text-sm text-[#17313A]/70">
             General renter information, not legal advice. Requests vary by
             application; confirm the purpose before sending financial records.
