@@ -104,7 +104,7 @@ export default function RentalReadinessForm({
       <div className="mx-auto grid max-w-7xl gap-8 lg:grid-cols-[0.85fr_1.15fr]">
         <div className="rounded-[2rem] border border-[#E8E4DD] bg-white p-8 shadow-[0_18px_50px_rgba(23,49,58,.06)]">
           <p className="mb-3 text-sm font-semibold uppercase tracking-[0.25em] text-[#2F6F6B]">
-            Option 2 · Optional readiness report
+            Optional readiness report
           </p>
 
           <h2 className="text-3xl font-bold md:text-5xl">Check your rental readiness in detail</h2>

@@ -1,0 +1,200 @@
+:root {
+  --paper: #f8f6f0;
+  --ink: #132f2a;
+  --brass: #86632c;
+  --gilt: #e9cd99;
+  --rule: #d9d3c5;
+  --display: 'Newsreader Variable', Georgia, serif;
+  --background: var(--paper);
+  --foreground: var(--ink);
+}
+body { background:var(--paper); color:var(--ink); font-family: 'DM Sans Variable', Arial, sans-serif; }
+main:not(:lang(fa)) :is(h1,h2,h3), .signature, .doors strong, .testimonials blockquote {
+  font-family: var(--display);
+  font-weight: 460;
+  letter-spacing: -.028em;
+  text-wrap: balance;
+}
+main:not(:lang(fa)) :is(h1,h2) { line-height: 1.09; }
+main:not(:lang(fa)) h3 { letter-spacing: -.015em; font-weight: 530; }
+main:not(:lang(fa)) h1 { overflow-wrap: anywhere; }
+main :is(p, li) { text-wrap: pretty; }
+body > [class~="bg-[#F7F7F2]"], main[class~="bg-[#F7F7F2]"] { background-color: var(--paper); color: var(--ink); }
+main :is(.rounded-xl,.rounded-2xl,.rounded-3xl,[class*="rounded-[2rem]"],[class*="rounded-[1."]) { border-radius: 7px; }
+main :is(a,button)[class~="bg-[#2F6F6B]"], main :is(a,button):is([class~="bg-[#215e56]"],[class~="bg-[#215E56]"],[class~="bg-[#21655F]"]),.masthead a[href^="tel"] {
+  border-radius: 4px;
+  background: var(--ink);
+  box-shadow: 0 3px 6px #10281d12;
+  transition: background-color .22s;
+}
+main :is(a,button)[class~="bg-[#2F6F6B]"]:hover,main :is(a,button):is([class~="bg-[#215e56]"],[class~="bg-[#215E56]"],[class~="bg-[#21655F]"]):hover,.masthead a[href^="tel"]:hover { background: #26594b; }
+main :is(input:not([type="checkbox"],[type="radio"]),select,textarea) { min-width: 0; max-width: 100%; border-radius: 4px; font-size: max(1rem,16px); }
+main form :is(input,textarea,select):focus-visible { outline: 2px solid var(--brass); outline-offset: 1px; }
+main summary { cursor:pointer; }
+:where(a,button,summary):focus-visible { outline: 3px solid #af823d; outline-offset: 4px; }
+.estate-wrap { width: min(88%, 1240px); margin-inline:auto; }
+header:has(.signature) { background: #fcfaf5; color: var(--ink); border-bottom: 1px solid var(--rule); }
+.signature { display: inline-flex; align-items: center; gap: 11px; font-size: 30px; white-space: nowrap; line-height: 1; }
+.signature svg { color: var(--brass); width: 37px; }
+.signature span { padding-top: 6px; }
+.signature i { font-size:.79em; }
+.masthead > div, .masthead nav, .masthead a[href^="tel"] { display:flex; align-items:center; }
+.masthead > div { justify-content:space-between; min-height:86px; gap:14px; }
+.masthead nav { gap:clamp(20px,3vw,48px); }
+.masthead nav a { padding:14px 0; line-height:1; font-size:15px; font-weight:580; border-bottom:1px solid transparent; }
+.masthead nav :is(a:hover,a[aria-current]) { border-bottom-color:var(--brass); color:var(--brass); }
+.masthead a[href^="tel"] { gap:10px; padding:13px 19px; font-weight:560; letter-spacing:.02em; }
+.skyline { position:relative; isolation:isolate; overflow:hidden; background:#162923; color:#fffdf6; }
+.city-image { object-fit:cover; object-position:62% 66%; z-index:-2; }
+.skyline::before { content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#071e1bea 0%,#102722b8 43%,#1027220a 77%),linear-gradient(0deg,#101f20a6,transparent 58%); }
+.skyline .estate-wrap { padding-block:clamp(62px,6.3vw,100px) clamp(124px,10.6vw,166px); }
+.kicker { display:flex; align-items:center; gap:15px; text-transform:uppercase; font-size:12px; letter-spacing:.2em; font-weight:650; color:var(--brass); }
+.kicker::before { content:""; background:currentColor; width:42px; height:1px; }
+.skyline .kicker,.testimonials .kicker { color:var(--gilt); }
+main .skyline h1 { font-size:clamp(60px,6.35vw,100px); line-height:1.02; margin:30px 0 14px; font-weight:400; letter-spacing:-.04em; }
+.skyline em { font-weight:370; color:#f2dbb0; }
+.invitation { font-size:clamp(16px,1.25vw,19px); max-width:52ch; line-height:1.62; color:#fffdf8; }
+.agent-credit { display:flex; align-items:baseline; flex-wrap:wrap; gap:4px 0; font-size:14px; }
+.agent-credit a { font:520 21px/1.3 var(--display); }
+.agent-credit a:hover { text-decoration:underline; text-underline-offset:4px; }
+.agent-credit span { display:flex; align-items:center; }
+.agent-credit span::before { content:""; height:3px; width:3px; background:currentColor; margin:0 11px; border-radius:50%; }
+.skyline .agent-credit { margin-top:28px; color:#ecebe2; }
+.skyline .agent-credit a { color:var(--gilt); }
+.doors { position:relative; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:clamp(12px,1.6vw,24px); margin-top:-65px; }
+.doors a {
+  display:flex; align-items:center; gap:clamp(12px,1.5vw,24px); padding:clamp(18px,2vw,32px);
+  min-height:130px; background:linear-gradient(125deg,#fffefa,#fcf9f0);
+  border:1px solid #dfd7c7; border-top:3px solid #cdb27e; border-radius:5px;
+  box-shadow:0 15px 35px #28211712,0 3px 5px #221e140b,inset 0 -3px #ede8de;
+  transform-style:preserve-3d; transition:transform .3s ease-out,box-shadow .3s;
+}
+.doors a svg:first-child { width:clamp(36px,3.4vw,53px); flex:none; color:var(--brass); }
+.doors a svg:last-child { margin-left:auto; width:26px; flex:none; transition:transform .3s; }
+.doors span { color:#44534e; font-size:clamp(14px,1.06vw,16px); line-height:1.35; }
+.doors strong { display:block; font-size:clamp(32px,2.7vw,43px); line-height:1; color:var(--ink); margin:5px 0; }
+.quick-paths,.district-foot,.district-intro { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px 20px; }
+.quick-paths,.district-foot { padding-block:21px; border-bottom:1px solid var(--rule); }
+:is(.quick-paths,.district-foot,.district-intro) a { padding:10px 0; font-size:15px; color:#235346; font-weight:620; }
+:is(.quick-paths,.district-foot,.district-intro) a:hover { text-decoration:underline; text-underline-offset:5px; }
+.districts { padding-top:clamp(44px,5vw,76px); }
+.district-intro { margin:18px 0 24px; }
+.district-intro h2 { font-size:clamp(36px,4vw,60px); }
+.district-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:32px 24px; }
+.district { display:block; }
+.district > div { position:relative; overflow:hidden; aspect-ratio: 1.72; border-radius:5px; background:#e2ddcf; }
+.district img { object-fit:cover; transition:transform .6s; filter:saturate(.8); }
+.district h3 { display:flex; justify-content:space-between; margin:20px 0 5px; font-size:30px; line-height:1.1; }
+.district h3 span { color:var(--brass); font:22px Arial,sans-serif; }
+.district p { color:#49564d; font-size:15px; line-height:1.6; }
+.district-foot { margin-top:28px; border-top:1px solid var(--rule); }
+@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) {
+  .doors a:hover { transform:perspective(900px) translateY(-6px) rotateX(var(--pitch,2deg)) rotateY(var(--yaw,-2deg)); box-shadow:0 20px 34px #172c2526,0 4px 4px #1c211011; }
+  .doors a:hover svg:first-child { transform:translateZ(21px); }
+  .doors a:hover svg:last-child { transform:translate3d(4px,0,15px); }
+  .district:hover img { transform:scale(1.055); }
+  .district:hover h3 { color:var(--brass); }
+}
+/* Keep editorial pages, calculators and enquiries on the same stationery. */
+main:not(.residences) > header:has(.signature) + section,
+.masthead + main {
+  background:
+    linear-gradient(transparent 140px,var(--paper) 430px),
+    linear-gradient(90deg,var(--paper) max(0px,100% - 760px),#f8f6f097),
+    url('/hero-skyline-bg.jpg') right top / auto 430px no-repeat;
+}
+main:not(.residences) > header:has(.signature) + section > [aria-hidden="true"].absolute.inset-0 { opacity:.32; }
+.property-cover { box-shadow:0 12px 28px #172a221c; }
+.property-cover > p:first-of-type { color:var(--gilt); }
+.step-line { border-color:#b69d6f; }
+#request, #rental-inquiry > div { border-top:3px solid #b69d6f; }
+#rental-inquiry > div { background:linear-gradient(115deg,#f2eee2 22%,#ede7dcad),url('/hero-towers-fog.jpg') center/cover; }
+#rental-inquiry h2 { font-size:clamp(34px,3.6vw,53px); }
+#rental-inquiry > div > div:first-child > p:first-child, #process h3,#services h3 { color:#79592b; }
+.testimonials { width:100%; padding:clamp(25px,5vw,76px); background:linear-gradient(90deg,#102923fa,#112823c9),url('/hero-skyline-bg.jpg') center 70%/cover; color:var(--paper); border-radius:6px; }
+.testimonials blockquote { font-size:clamp(25px,2.7vw,40px); line-height:1.32; margin:26px 0 20px; max-width:45ch; font-weight:380; }
+.testimonials figcaption { color:var(--gilt); font-size:16px; }
+.testimonials > div { margin-top:26px; display:flex; align-items:center; flex-wrap:wrap; gap:17px; font-size:14px; }
+.testimonials button { cursor:pointer; width:46px; height:46px; font-size:20px; border-radius:50%; border:1px solid #f6e3bf99; }
+.testimonials button:hover { background:#f6e3bf26; }
+.testimonials a { margin-left:auto; text-decoration:underline; text-underline-offset:4px; }
+.estate-footer { background:#102923; border-top:2px solid #b49968; }
+.estate-footer > * { color:#e9e6dc; }
+.estate-footer a { color:var(--gilt); }
+.estate-footer a:hover { color:white; }
+
+@media(max-width:1100px) {
+  .estate-wrap { width:92%; }
+  .doors a { padding:19px 16px; gap:11px; }
+  .doors a svg:last-child { width:20px; }
+  .doors span { font-size:13px; }
+  .masthead nav { gap:18px; }
+  .signature { font-size:26px; gap:7px; }
+  header:has(.signature) nav { gap:15px; }
+}
+@media(max-width:979px) {
+  .district-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  header:has(.signature):not(.masthead) nav.hidden { display:none; }
+  .doors a { min-height:114px; }
+  .doors a svg:first-child { display:none; }
+  .quick-paths { gap:6px 16px; }
+  .quick-paths a { font-size:14px; }
+}
+@media(max-width:799px) {
+  .masthead > div { flex-wrap:wrap; padding-top:10px; gap:8px; }
+  .masthead nav { order:3; width:100%; justify-content:space-between; border-top:1px solid var(--rule); }
+  .masthead nav a { font-size:14px; }
+  .masthead a[href^="tel"] { padding:11px 14px; gap:7px; }
+  .skyline::before { background:linear-gradient(90deg,#0b211ecf,#0c221e42),linear-gradient(0deg,#0d211fce,transparent 88%); }
+  .skyline .estate-wrap { padding-block:48px 94px; }
+  .doors { margin-top:-46px; }
+  .quick-paths { justify-content:center; }
+}
+@media(max-width:639px) {
+  .estate-wrap { width:90%; }
+  .signature { font-size:24px; gap:6px; }
+  .signature svg { width:29px; height:36px; }
+  header:has(.signature):not(.masthead) { padding:12px 4%; }
+  header:has(.signature):not(.masthead) > div { gap:9px; }
+  header:has(.signature):not(.masthead) > div > a:not(.signature) { padding:10px 11px; font-size:12px; text-align:center; line-height:1.35; max-width:48%; }
+  .masthead > div { gap:9px; }
+  .masthead nav { gap:6px; }
+  .masthead nav a { font-size:13px; padding:15px 0; }
+  .city-image { object-position:76% center; }
+  .skyline::before { background:linear-gradient(100deg,#0a211ecc,#0a211e52 98%),linear-gradient(0deg,#10221feb,transparent 80%); }
+  .skyline .estate-wrap { padding-block:42px 76px; }
+  .kicker { gap:10px;font-size:10px;letter-spacing:.14em; }
+  .kicker::before { width:26px; }
+  main .skyline h1 { font-size:10.6vw; margin:24px 0 12px; line-height:1.08; }
+  .invitation { font-size:15px; line-height:1.5; }
+  .agent-credit { font-size:12px; gap:2px 0; }
+  .agent-credit a { font-size:19px; }
+  .agent-credit span:last-child { flex-basis:100%; }
+  .agent-credit span:last-child::before { display:none; }
+  .skyline .agent-credit { margin-top:21px; }
+  .doors { grid-template-columns:1fr; gap:9px; margin-top:-36px; }
+  .doors a { min-height:80px; padding:12px 18px; gap:17px; border-top-width:1px; border-left:3px solid #cdb27e; }
+  .doors a svg:first-child { display:block; width:34px; }
+  .doors strong { font-size:27px; margin:3px 0 1px; }
+  .doors span { font-size:14px; }
+  .quick-paths,.district-foot { display:grid; gap:2px; justify-content:stretch; }
+  .quick-paths a { padding-block:11px; }
+  .district-grid { grid-template-columns:1fr; gap:24px; }
+  .district h3 { margin-top:15px; font-size:28px; }
+  .district-intro { gap:0; margin-bottom:14px; }
+  .district-intro h2 { text-wrap:wrap; }
+  #rental-inquiry { padding-inline:4%; }
+  #rental-inquiry > div { padding:20px 12px 12px; }
+  #rental-inquiry > div > div:first-child { padding-inline:7px; }
+  .testimonials { width:100%; }
+  .testimonials a { width:100%; }
+}
+@media(max-width:360px) {
+  .masthead a[href^="tel"] { padding:10px; }
+  .masthead a[href^="tel"] svg { display:none; }
+  .doors a { gap:12px; padding:12px; }
+  .doors span { font-size:13px; }
+}
+@media(prefers-reduced-motion:reduce) {
+  *,*::before,*::after { transition:none!important; animation:none!important; scroll-behavior:auto!important; }
+}

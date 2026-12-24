@@ -6,6 +6,8 @@ import ContactSection from "./components/ContactSection";
 import FAQSection from "./components/FAQSection";
 import FooterSection from "./components/FooterSection";
 import Image from "next/image";
+import { areaLinks } from "./home-page-data";
+import ServiceDoors from "./components/ServiceDoors";
 import SiteHeader, { Agent } from "./components/SiteHeader";
 import StationLinks from "./components/StationLinks";
 import RentalInquirySection from "./components/RentalInquirySection";
@@ -31,7 +33,7 @@ export const metadata: Metadata = {
 // RealEstateAgent extends LocalBusiness in schema.org's own type hierarchy,
 // so one node carries both instead of duplicating the business as two
 // separate top-level entities.
-const jsonLd = {
+const agent = {
   "@context": "https://schema.org",
   "@type": "RealEstateAgent",
   "@id": "https://www.keytogta.ca/#realestateagent",
@@ -60,9 +62,31 @@ const jsonLd = {
   },
 };
 
+const jsonLd = [
+  agent,
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    name: "Key to GTA",
+    url: "https://www.keytogta.ca/",
+    publisher: { "@id": agent["@id"] },
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    name: "Toronto and GTA rental area guides",
+    itemListElement: areaLinks.map(({ name, href }, index) => ({
+      "@type": "ListItem",
+      position: index + 1,
+      name,
+      url: new URL(href, agent.url).href,
+    })),
+  },
+];
+
 export default function Home() {
   return (
-    <main className="relative min-h-screen overflow-hidden bg-[#F7F7F2] text-[#17313A]">
+    <main className="residences relative min-h-screen overflow-hidden bg-[#F7F7F2] text-[#17313A]">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
@@ -70,78 +94,25 @@ export default function Home() {
         }}
       />
       <SiteHeader />
-      <section className="relative isolate overflow-hidden bg-[#102a32] text-white">
-        <Image
-          src="/hero-condo.jpg"
-          fill
-          preload
-          sizes="100vw"
-          alt=""
-          className="absolute inset-0 -z-20 object-cover object-[65%_center]"
-        />
-        <div className="absolute inset-0 -z-10 bg-[linear-gradient(90deg,rgba(9,31,38,0.96),rgba(9,31,38,.72)_47%,rgba(9,31,38,.14)),linear-gradient(0deg,rgba(9,31,38,.7),transparent)]" />
-        <div className="mx-auto max-w-7xl px-5 py-10 sm:px-8 md:py-16">
-          <p className="text-xs font-bold uppercase tracking-[.22em] text-[#c7ede2]">
-            Toronto &amp; Greater Toronto Area
+      <section className="skyline">
+        <Image src="/hero-skyline-bg.jpg" fill unoptimized preload alt="" className="city-image" />
+        <div className="estate-wrap">
+          <p className="kicker">Toronto &amp; Greater Toronto Area</p>
+          <h1>Rent, buy or sell<br /><em>a home in the GTA.</em></h1>
+          <p className="invitation">
+            Have a listing in mind? Send me the link. I’ll check availability, arrange a viewing or compare recent sales nearby.
           </p>
-          <h1 className="mt-4 max-w-3xl text-[2.6rem] font-bold leading-[1.04] tracking-[-.045em] sm:text-6xl md:text-7xl">
-            Rent, buy or sell
-            <br />a home in the GTA.
-          </h1>
-          <p className="mt-5 max-w-xl text-base leading-7 text-white/95 md:text-lg">
-            Send me a listing you like, tell me what you need, or ask what
-            similar homes have sold for in your neighbourhood.
-          </p>
-          <div className="mt-7 grid max-w-4xl gap-2 sm:grid-cols-3 sm:gap-3">
-            {[
-              ["Rent", "#rental-inquiry", "Get a rental shortlist"],
-              ["Buy", "/buy", "Find homes in your budget"],
-              ["Sell", "/sell", "Request a home evaluation"],
-            ].map(([label, href, detail]) => (
-              <Link
-                key={href}
-                href={href}
-                className="group grid grid-cols-[4rem_1fr_auto] items-center gap-1 rounded-xl bg-white px-4 py-4 text-[#17313A] hover:bg-[#DCEDE6] focus-visible:outline-white sm:grid-cols-[1fr_auto] sm:p-5"
-              >
-                <strong className="text-xl tracking-tight sm:text-2xl">
-                  {label}
-                </strong>
-                <span className="text-sm text-[#385853] sm:col-span-2 sm:row-start-2">
-                  {detail}
-                </span>
-                <span
-                  aria-hidden="true"
-                  className="text-xl text-[#215E56] motion-safe:transition-transform group-hover:translate-x-1"
-                >
-                  →
-                </span>
-              </Link>
-            ))}
-          </div>
-          <div className="mt-7">
-            <Agent />
-          </div>
+          <Agent />
         </div>
       </section>
-      <section className="mx-auto max-w-7xl px-5 py-5 sm:px-8">
-        <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-4 border-b border-[#17313A]/15 pb-5 text-sm font-semibold text-[#215E56]">
-          <Link href="#areas" className="hover:underline">
-            Explore rental areas →
-          </Link>
-          <Link href="/gta-rental-cost-calculator" className="hover:underline">
-            Compare two rents with parking &amp; bills →
-          </Link>
-          <Link
-            href="/fa/rental-documents-toronto"
-            lang="fa"
-            dir="rtl"
-            className="hover:underline"
-          >
-            راهنمای فارسی مدارک اجاره ←
-          </Link>
-        </div>
-        <StationLinks />
-      </section>
+      <ServiceDoors />
+      <nav className="quick-paths estate-wrap" aria-label="Rental resources">
+        <Link href="#areas">Explore rental areas ↓</Link>
+        <Link href="/gta-rental-cost-calculator">Compare rents with parking &amp; bills →</Link>
+        <Link href="/fa/rental-documents-toronto" lang="fa" dir="rtl">راهنمای فارسی مدارک اجاره ←</Link>
+      </nav>
+      <AreaGuidesSection />
+      <div className="estate-wrap"><StationLinks /></div>
       <RentalInquirySection />
       <section className="px-6 pb-12">
         <LazyReviewsSection />
@@ -155,8 +126,6 @@ export default function Home() {
           </Link>
         </p>
       </section>
-
-      <AreaGuidesSection />
 
       <ServicesSection />
 

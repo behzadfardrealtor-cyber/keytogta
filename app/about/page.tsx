@@ -1,3 +1,4 @@
+import SiteHeader from "../components/SiteHeader";
 import type { Metadata } from "next";
 import { socialMetadata } from "../lib/social-metadata";
 import Link from "next/link";
@@ -103,18 +104,7 @@ export default function AboutPage() {
         }}
       />
 
-      <header className="border-b border-[#E8E4DD] px-6 py-5">
-        <div className="mx-auto flex max-w-4xl items-center justify-between">
-          <Link href="/" className="flex items-center gap-3">
-            <span className="flex h-10 w-10 items-center justify-center rounded-xl border border-[#2F6F6B]/20 bg-[#DCE8E3] text-base font-bold text-[#17313A] shadow-[inset_0_1px_0_rgba(255,255,255,0.80),0_12px_28px_rgba(23,49,58,0.08)]">
-              K
-            </span>
-            <span className="text-base font-semibold tracking-tight text-[#17313A]">
-              Key to GTA
-            </span>
-          </Link>
-        </div>
-      </header>
+      <SiteHeader active="about" />
 
       <section className="px-6 py-16">
         <div className="mx-auto max-w-4xl">

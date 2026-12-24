@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { socialMetadata } from "../lib/social-metadata";
 import Link from "next/link";
+import { Signature } from "../components/SiteHeader";
 import FooterSection from "../components/FooterSection";
 
 const siteUrl = "https://www.keytogta.ca";
@@ -138,17 +139,10 @@ export default function RentingCondoBeforeSigningPage() {
 
       <header className="sticky top-0 z-50 border-b border-[#E8E4DD] bg-white/88 px-6 py-5 backdrop-blur-xl">
         <div className="mx-auto flex max-w-7xl items-center justify-between gap-6">
-          <Link href="/" className="flex items-center gap-3">
-            <span className="flex h-10 w-10 items-center justify-center rounded-xl border border-[#2F6F6B]/20 bg-[#DCE8E3] text-base font-bold text-[#17313A] shadow-[inset_0_1px_0_rgba(255,255,255,0.80),0_12px_28px_rgba(23,49,58,0.08)]">
-              K
-            </span>
-            <span className="text-base font-semibold tracking-tight text-[#17313A]">
-              Key to GTA
-            </span>
-          </Link>
+          <Signature />
 
           <Link
-            href="/#rental-match"
+            href="/#rental-inquiry"
             className="rounded-full bg-[#2F6F6B] px-5 py-3 text-sm font-semibold text-white shadow-[0_16px_34px_rgba(47,111,107,.20)] transition hover:scale-[1.03] hover:bg-[#17313A]"
           >
             Get My Rental Shortlist
@@ -475,7 +469,7 @@ export default function RentingCondoBeforeSigningPage() {
                   Behzad Fard.
                 </p>
                 <Link
-                  href="/#rental-match"
+                  href="/#rental-inquiry"
                   className="mt-6 inline-flex min-h-14 items-center justify-center rounded-full bg-[#2F6F6B] px-8 py-4 text-center font-extrabold text-white shadow-[0_18px_38px_rgba(47,111,107,.24)] ring-1 ring-[#2F6F6B]/20 transition hover:scale-[1.03] hover:bg-[#17313A] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#2F6F6B]"
                 >
                   Get My Rental Shortlist

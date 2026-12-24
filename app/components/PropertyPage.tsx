@@ -135,7 +135,7 @@ export default function PropertyPage({ mode }: { mode: Mode }) {
         />
         <div className="grid items-start gap-7 lg:grid-cols-[1.25fr_1fr] lg:gap-12">
           <div>
-            <div className="relative isolate flex min-h-80 flex-col justify-end overflow-hidden rounded-2xl bg-[#17313A] p-6 text-white md:min-h-[25rem] md:p-9">
+            <div className="property-cover relative isolate flex min-h-80 flex-col justify-end overflow-hidden rounded-2xl bg-[#17313A] p-6 text-white md:min-h-[25rem] md:p-9">
               <Image
                 src={page.image}
                 alt={page.alt}
@@ -144,7 +144,7 @@ export default function PropertyPage({ mode }: { mode: Mode }) {
                 sizes="(min-width:1024px) 52vw, 100vw"
                 className="absolute inset-0 -z-20 object-cover"
               />
-              <div className="absolute inset-0 -z-10 bg-gradient-to-t from-[#102832] via-[#102832]/75 to-transparent" />
+              <div className="absolute inset-0 -z-10 bg-gradient-to-t from-[#091f1b] via-[#091f1b]/75 to-transparent" />
               <p className="text-xs font-bold uppercase tracking-[.22em]">
                 {buy ? "For buyers" : "For sellers"}
               </p>
@@ -177,7 +177,7 @@ export default function PropertyPage({ mode }: { mode: Mode }) {
           </h2>
           <div className="mt-6 grid gap-7 md:grid-cols-3">
             {page.steps.map(([label, copy], i) => (
-              <div key={label} className="border-t border-[#9bb6ac] pt-4">
+              <div key={label} className="step-line border-t border-[#9bb6ac] pt-4">
                 <h3 className="text-xl font-bold">
                   <span className="mr-2 text-[#21655F]">0{i + 1}</span>
                   {label}

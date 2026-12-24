@@ -1,6 +1,7 @@
 import "./visual.css";
 import type { Metadata } from "next";
 import Link from "next/link";
+import { Signature } from "../components/SiteHeader";
 import Image from "next/image";
 import FooterSection from "../components/FooterSection";
 import { socialMetadata } from "../lib/social-metadata";
@@ -45,9 +46,7 @@ export default function RentalCostPage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbs).replace(/</g, "\\u003c") }} />
       <header className="border-b border-[#E8E4DD] bg-white px-5 py-4">
         <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-2">
-          <Link href="/" className="inline-flex min-h-11 items-center gap-2 text-lg font-bold">
-            <span aria-hidden="true" className="grid size-9 place-items-center rounded-xl bg-[#DCE8E3]">K</span> Key to GTA
-          </Link>
+          <Signature />
           <Link href="/rental-guides" className={`${link} inline-flex min-h-11 items-center text-sm`}>All rental guides</Link>
         </div>
       </header>

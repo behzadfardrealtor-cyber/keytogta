@@ -2,6 +2,7 @@ import RentalContact from "../components/RentalContact";
 import type { Metadata } from "next";
 import { socialMetadata } from "../lib/social-metadata";
 import Link from "next/link";
+import { Signature } from "../components/SiteHeader";
 import FooterSection from "../components/FooterSection";
 import GuideInquiryLink from "../components/GuideInquiryLink";
 
@@ -64,9 +65,7 @@ export default function ProofOfFundsRentalApplicationPage() {
 
       <header className="border-b border-[#E8E4DD] bg-white px-6 py-5">
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-4">
-          <Link href="/" className="text-lg font-bold tracking-tight">
-            Key to GTA
-          </Link>
+          <Signature />
           <Link href="/rental-guides" className={linkClass}>
             Rental Guides
           </Link>

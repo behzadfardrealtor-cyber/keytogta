@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import { Signature } from "../../components/SiteHeader";
 import FooterSection from "../../components/FooterSection";
 import PageViewTracker from "../../components/PageViewTracker";
 
@@ -210,14 +211,7 @@ export default function TorontoRentalGuidePage() {
 
       <header className="sticky top-0 z-50 border-b border-[#E8E4DD] bg-white/88 px-6 py-5 backdrop-blur-xl">
         <div className="mx-auto flex max-w-7xl items-center justify-between gap-6">
-          <Link href="/" className="flex items-center gap-3">
-            <span className="flex h-10 w-10 items-center justify-center rounded-xl border border-[#2F6F6B]/20 bg-[#DCE8E3] text-base font-bold text-[#17313A] shadow-[inset_0_1px_0_rgba(255,255,255,0.80),0_12px_28px_rgba(23,49,58,0.08)]">
-              K
-            </span>
-            <span className="text-base font-semibold tracking-tight text-[#17313A]">
-              Key to GTA
-            </span>
-          </Link>
+          <Signature />
 
           <nav className="hidden items-center gap-7 text-sm text-[#17313A]/72 md:flex">
             <a href="#compare" className="hover:text-[#17313A]">
@@ -232,7 +226,7 @@ export default function TorontoRentalGuidePage() {
           </nav>
 
           <Link
-            href="/#rental-match"
+            href="/#rental-inquiry"
             className="rounded-full bg-[#2F6F6B] px-5 py-3 text-sm font-semibold text-white shadow-[0_16px_34px_rgba(47,111,107,.20)] transition hover:scale-[1.03] hover:bg-[#17313A]"
           >
             Get My Rental Shortlist
@@ -263,7 +257,7 @@ export default function TorontoRentalGuidePage() {
 
             <div className="mt-5 flex flex-col gap-3 sm:flex-row">
               <Link
-                href="/#rental-match"
+                href="/#rental-inquiry"
                 className="inline-flex min-h-14 items-center justify-center rounded-full bg-[#2F6F6B] px-8 py-4 text-center font-extrabold text-white shadow-[0_18px_38px_rgba(47,111,107,.24)] ring-1 ring-[#2F6F6B]/20 transition hover:scale-[1.03] hover:bg-[#17313A] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#2F6F6B]"
               >
                 Get My Rental Shortlist
@@ -766,7 +760,7 @@ export default function TorontoRentalGuidePage() {
               prepare next.
             </p>
             <Link
-              href="/#rental-match"
+              href="/#rental-inquiry"
               className="mt-6 inline-flex w-full items-center justify-center rounded-full bg-[#2F6F6B] px-6 py-4 text-center font-bold text-white transition hover:bg-[#DCE8E3] hover:text-[#17313A]"
             >
               Get My Rental Shortlist

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { Signature } from "../../components/SiteHeader";
 import FooterSection from "../../components/FooterSection";
 
 const pageUrl = "https://www.keytogta.ca/fa/rental-documents-toronto";
@@ -88,7 +89,7 @@ export default function PersianRentalDocumentsPage() {
       <main lang="fa" dir="rtl" style={{ fontFamily: "Tahoma, Arial, sans-serif" }}>
         <header className="border-b border-[#E8E4DD] bg-white px-6 py-5">
           <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4">
-            <Link href="/" dir="ltr" className="font-bold text-[#17313A]">Key to GTA</Link>
+            <Signature />
             <nav aria-label="راهنماهای سایت" className="flex flex-wrap gap-5 text-sm">
               <Link href="/rental-guides" className={linkClass}>همه راهنماها</Link>
               <Link href="/rental-documents/checklist-ontario" lang="en" dir="ltr" className={linkClass}>English checklist</Link>

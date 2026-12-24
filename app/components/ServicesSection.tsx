@@ -8,7 +8,7 @@ export default function ServicesSection() {
             Process
           </p>
 
-          <h2 className="text-3xl font-bold md:text-5xl">A cleaner way to search for rentals</h2>
+          <h2 className="text-3xl font-bold md:text-5xl">How your rental search works</h2>
 
           <div className="mt-8 grid gap-5 md:grid-cols-3">
             <div className="rounded-2xl bg-white/70 p-6">
@@ -44,11 +44,11 @@ export default function ServicesSection() {
             Services
           </p>
 
-          <h2 className="text-3xl font-bold md:text-5xl">Rental, buying and selling services</h2>
+          <h2 className="text-3xl font-bold md:text-5xl">How I can help</h2>
 
           <div className="mt-8 grid gap-5 md:grid-cols-3">
             <div className="rounded-[2rem] border border-[#E8E4DD] bg-white p-7 shadow-[0_18px_50px_rgba(23,49,58,.06)]">
-              <h3 className="text-2xl font-bold">Rental Readiness</h3>
+              <h3 className="text-2xl font-bold"><Link href="#rental-match" className="underline underline-offset-4">Rental Readiness</Link></h3>
               <p className="mt-4 leading-7 text-[#17313A]/68">
                 Review budget, area, move-in timeline, and application documents before applying.
               </p>

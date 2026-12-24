@@ -23,7 +23,7 @@ export default function FooterSection({ variant = "dark" }: FooterSectionProps) 
     : "underline underline-offset-2 hover:text-white/60";
 
   return (
-      <footer className={footerClassName}>
+      <footer className={`estate-footer ${footerClassName}`}>
         <div className={primaryTextClassName}>
           <p>© 2026 Key to GTA. Toronto & GTA real estate.</p>
           <nav aria-label="Footer services" className="flex flex-wrap gap-5 font-bold">

@@ -2,6 +2,7 @@ import StationLinks from "../../components/StationLinks";
 import RentalContact from "../../components/RentalContact";
 import type { Metadata } from "next";
 import Link from "next/link";
+import { Signature } from "../../components/SiteHeader";
 import { notFound } from "next/navigation";
 import FooterSection from "../../components/FooterSection";
 import PageViewTracker from "../../components/PageViewTracker";
@@ -277,9 +278,7 @@ export default async function AreaPage({
       <PageViewTracker eventName="area_guide_view" params={{ area_name: page.name }} />
       <header className="border-b border-[#E8E4DD] px-6 py-5">
         <div className="mx-auto flex max-w-6xl items-center justify-between">
-          <Link href="/" className="text-xl font-bold text-[#17313A]">
-            Key to GTA
-          </Link>
+          <Signature />
 
           <AreaInquiryLink area={area} areaName={page.name} placement="header" />
         </div>

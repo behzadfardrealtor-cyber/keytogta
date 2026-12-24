@@ -1,3 +1,4 @@
+import SiteHeader from "../components/SiteHeader";
 import StationLinks from "../components/StationLinks";
 import type { Metadata } from "next";
 import { socialMetadata } from "../lib/social-metadata";
@@ -159,25 +160,7 @@ const guideGroups = [
 export default function RentalGuidesPage() {
   return (
     <main className="min-h-screen bg-[#F7F7F2] text-[#17313A]">
-      <header className="sticky top-0 z-50 border-b border-[#E8E4DD] bg-white/88 px-6 py-5 backdrop-blur-xl">
-        <div className="mx-auto flex max-w-7xl items-center justify-between gap-6">
-          <Link href="/" className="flex items-center gap-3">
-            <span className="flex h-10 w-10 items-center justify-center rounded-xl border border-[#2F6F6B]/20 bg-[#DCE8E3] text-base font-bold text-[#17313A] shadow-[inset_0_1px_0_rgba(255,255,255,0.80),0_12px_28px_rgba(23,49,58,0.08)]">
-              K
-            </span>
-            <span className="text-base font-semibold tracking-tight text-[#17313A]">
-              Key to GTA
-            </span>
-          </Link>
-
-          <Link
-            href="/#rental-inquiry"
-            className="rounded-full bg-[#2F6F6B] px-5 py-3 text-sm font-semibold text-white shadow-[0_16px_34px_rgba(47,111,107,.20)] transition hover:scale-[1.03] hover:bg-[#17313A]"
-          >
-            Request Rental Options
-          </Link>
-        </div>
-      </header>
+      <SiteHeader active="guides" />
 
       <section className="relative overflow-hidden px-6 py-16 md:py-20">
         <div

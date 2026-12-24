@@ -2,10 +2,10 @@ import type { Metadata } from "next";
 
 const siteUrl = "https://www.keytogta.ca";
 const defaultImage = {
-  url: `${siteUrl}/hero-condo.jpg`,
-  width: 1200,
-  height: 682,
-  alt: "Condo buildings in the Greater Toronto Area",
+  url: `${siteUrl}/hero-skyline-bg.jpg`,
+  width: 1672,
+  height: 941,
+  alt: "Toronto skyline at dusk",
 };
 
 const areaImages: Record<string, typeof defaultImage> = {

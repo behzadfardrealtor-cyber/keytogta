@@ -1,6 +1,10 @@
 import type { Metadata } from "next";
 import Script from "next/script";
+import "@fontsource-variable/dm-sans/wght.css";
+import "@fontsource-variable/newsreader/wght.css";
+import "@fontsource-variable/newsreader/wght-italic.css";
 import "./globals.css";
+import "./estate.css";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.keytogta.ca"),

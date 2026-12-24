@@ -1,3 +1,4 @@
+import SiteHeader from "../components/SiteHeader";
 import Link from "next/link";
 import FooterSection from "../components/FooterSection";
 import { socialMetadata } from "../lib/social-metadata";
@@ -9,6 +10,7 @@ export const metadata = { title, description, alternates: { canonical: url }, ..
 
 export default function Page() {
   return <div className="min-h-screen bg-[#F7F7F2] text-[#17313A]">
+    <SiteHeader />
     <main className="mx-auto max-w-3xl px-5 py-12 sm:py-16">
       <Link className="underline" href="/rental-guides">Rental guides</Link>
       <article className="mt-8 space-y-7 text-lg leading-8">

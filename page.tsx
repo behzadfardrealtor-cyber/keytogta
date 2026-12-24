@@ -544,16 +544,6 @@ export default function Home() {
               </div>
 
               <div className="glass-card rounded-[2rem] p-6 text-center">
-                <div className="mx-auto h-28 w-28 overflow-hidden rounded-full border-2 border-[#F5C979]/60 bg-white/[0.08]">
-                  <img
-                    src="/behzad.jpg"
-                    alt="Behzad Fard"
-                    className="h-full w-full object-cover"
-                    onError={(event) => {
-                      event.currentTarget.style.display = "none";
-                    }}
-                  />
-                </div>
                 <h3 className="mt-4 text-2xl font-bold text-[#F5C979]">Behzad Fard</h3>
                 <p className="text-sm text-white/65">Founder & Real Estate Advisor</p>
                 <p className="mt-3 text-sm leading-6 text-white/58">
