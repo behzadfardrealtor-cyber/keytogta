@@ -70,8 +70,16 @@ export default function RentalInquirySection() {
       if (search.get("topic") === "proof-of-funds") setGuideTopic("Proof of Funds guide");
       if (search.get("topic") === "rental-cost") setGuideTopic(calculatorTopic);
       if (area && Object.hasOwn(areas, area)) {
-        setForm((previous) => ({ ...previous, area: areas[area] }));
-        setGuideTopic(`${areas[area]} rental guide`);
+        const stations: Record<string,string> = {
+          "vaughan/vmc":"Vaughan Metropolitan Centre",
+          "north-york/bayview-village":"Bayview Village",
+          "north-york/willowdale":"Willowdale"
+        };
+        const station = stations[area + "/" + search.get("near")];
+        setForm((previous) => ({ ...previous, area: areas[area],
+          ...(station ? {propertyType:"Condo",question:"Preferred neighbourhood: " + station + ". "} : {})
+        }));
+        setGuideTopic(`${station || areas[area]} rental guide`);
       }
     }, 0);
     const refresh = () => setExistingReference(getConfirmedLead());

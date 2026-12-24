@@ -33,7 +33,15 @@ export async function POST(request: Request) {
   if (!payload || typeof payload !== "object" || Array.isArray(payload)) return failure(400);
 
   const fields = payload as Record<string, unknown>;
-  const isInquiry = kind === "rental_inquiry";
+  const isSale = kind === "buyer_inquiry" || kind === "seller_inquiry";
+  if (isSale) {
+    const buyer = kind === "buyer_inquiry";
+    if (typeof fields.email !== "string" || !fields.email.trim() ||
+        Object.values(fields).some(value => typeof value !== "string" || value.length > 900)) return failure(400);
+    fields.clientType = buyer ? "Buyer" : "Seller";
+    fields.requestType = fields.matchType = buyer ? "Home search" : "Home evaluation";
+  }
+  const isInquiry = kind === "rental_inquiry" || isSale;
   const isLead = kind === "rental_readiness" || kind === "matching_options" || isInquiry;
   const isSubscriber = kind === "email_subscriber";
   if (!isLead && !isSubscriber) return failure(400);

@@ -1,3 +1,4 @@
+import Link from "next/link";
 export default function ServicesSection() {
   return (
     <>
@@ -43,7 +44,7 @@ export default function ServicesSection() {
             Services
           </p>
 
-          <h2 className="text-3xl font-bold md:text-5xl">Support for renters, buyers, and newcomers</h2>
+          <h2 className="text-3xl font-bold md:text-5xl">Rental, buying and selling services</h2>
 
           <div className="mt-8 grid gap-5 md:grid-cols-3">
             <div className="rounded-[2rem] border border-[#E8E4DD] bg-white p-7 shadow-[0_18px_50px_rgba(23,49,58,.06)]">
@@ -54,16 +55,16 @@ export default function ServicesSection() {
             </div>
 
             <div className="rounded-[2rem] border border-[#E8E4DD] bg-white p-7 shadow-[0_18px_50px_rgba(23,49,58,.06)]">
-              <h3 className="text-2xl font-bold">Buyer Consultation</h3>
+              <h3 className="text-2xl font-bold"><Link href="/buy" className="underline underline-offset-4">Buyer Consultation</Link></h3>
               <p className="mt-4 leading-7 text-[#17313A]/68">
                 Discuss pre-approval, down payment, target area, property type, shortlist, and offer strategy.
               </p>
             </div>
 
             <div className="rounded-[2rem] border border-[#E8E4DD] bg-white p-7 shadow-[0_18px_50px_rgba(23,49,58,.06)]">
-              <h3 className="text-2xl font-bold">Newcomer Guidance</h3>
+              <h3 className="text-2xl font-bold"><Link href="/sell" className="underline underline-offset-4">Home Evaluation</Link></h3>
               <p className="mt-4 leading-7 text-[#17313A]/68">
-                Understand documents, landlord expectations, area options, and realistic next steps in the GTA.
+                Compare recent sales, decide what to prepare and estimate your proceeds.
               </p>
             </div>
           </div>

@@ -12,6 +12,11 @@ const areaSlugs = [
 ];
 
 const contentPages = [
+  "buy",
+  "sell",
+  "rent/near/vmc",
+  "rent/near/willowdale",
+  "rent/near/bayview-village",
   "toronto-rent-increase-2027",
   "rental-guides",
   "renting-condo-toronto-before-signing-lease",

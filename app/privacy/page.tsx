@@ -5,7 +5,7 @@ import FooterSection from "../components/FooterSection";
 
 const title = "Privacy Policy | Key to GTA";
 const description =
-  "How Key to GTA collects, uses, and protects information from visitors and rental applicants.";
+  "How Key to GTA collects, uses, and protects information from visitors, renters, buyers and sellers.";
 
 export const metadata: Metadata = {
   title,
@@ -40,7 +40,7 @@ export default function PrivacyPolicyPage() {
           <h1 className="text-3xl font-black tracking-tight md:text-5xl">
             Privacy Policy
           </h1>
-          <p className="mt-4 text-sm text-[#17313A]/68">Last updated: October 2026</p>
+          <p className="mt-4 text-sm text-[#17313A]/68">Last updated: December 2026</p>
 
           <p className="mt-8 max-w-3xl leading-8 text-[#17313A]/72">
             This policy explains what information Key to GTA collects when
@@ -60,9 +60,9 @@ export default function PrivacyPolicyPage() {
             </li>
             <li>
               Information you provide directly, such as when you submit the
-              short rental inquiry, Rental Readiness form, or matching rental options button.
+              buyer or seller inquiry, short rental inquiry, Rental Readiness form, or matching rental options button.
               This can include your name, email, phone number, and details
-              about your rental search, budget, and timeline.
+              about your property, search, budget and timeline. The purchase and sale calculators run locally. Their figures are not sent with the inquiry.
             </li>
             <li>
               If you choose to subscribe on the checklist page, I collect the
@@ -75,7 +75,7 @@ export default function PrivacyPolicyPage() {
           <p className="mt-4 max-w-3xl leading-8 text-[#17313A]/72">
             I use analytics data to understand how visitors use this site so
             I can improve it. Information submitted through my forms is
-            used to review your rental profile, follow up with relevant
+            used to review your inquiry, follow up with relevant
             options, and provide the services requested. Form submissions are
             sent to me for review and are not sold to third parties.
           </p>
@@ -107,7 +107,7 @@ export default function PrivacyPolicyPage() {
           <h2 className="mt-12 text-2xl font-bold">Data retention</h2>
           <p className="mt-4 max-w-3xl leading-8 text-[#17313A]/72">
             I keep form submissions for as long as reasonably needed to
-            follow up on your rental search and to maintain accurate records.
+            follow up on your inquiry and to maintain accurate records.
             Analytics data is retained according to the default retention
             settings of Google Analytics and Microsoft Clarity.
           </p>

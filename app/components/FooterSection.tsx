@@ -25,8 +25,12 @@ export default function FooterSection({ variant = "dark" }: FooterSectionProps) 
   return (
       <footer className={footerClassName}>
         <div className={primaryTextClassName}>
-          <p>© 2026 Key to GTA. Rental and buyer guidance across the GTA.</p>
-          <p>Built for renters, buyers, and newcomers looking for a clearer next step.</p>
+          <p>© 2026 Key to GTA. Toronto & GTA real estate.</p>
+          <nav aria-label="Footer services" className="flex flex-wrap gap-5 font-bold">
+            <Link href="/#rental-inquiry" className={linkClassName}>Rent</Link>
+            <Link href="/buy" className={linkClassName}>Buy a home</Link>
+            <Link href="/sell" className={linkClassName}>Sell a home</Link>
+          </nav>
         </div>
         <p className={secondaryTextClassName}>
           Behzad Fard, Real Estate Agent, brokered by Property.ca Inc., Brokerage.

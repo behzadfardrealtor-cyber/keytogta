@@ -1,6 +1,10 @@
 # Key to GTA
 
-> Key to GTA (keytogta.ca) provides condo and house rental guidance for renters and newcomers in the Greater Toronto Area. The site is operated by Behzad Fard, an Ontario real estate agent with Property.ca Inc., Brokerage. The area guides are not live rental inventory.
+> Key to GTA (keytogta.ca) provides real estate guidance for renters, buyers and sellers in the Greater Toronto Area. The site is operated by Behzad Fard, an Ontario real estate agent with Property.ca Inc., Brokerage. The area guides are not live rental inventory.
+
+## Services
+- [Buy a home](https://www.keytogta.ca/buy) - Request a GTA home search and compare monthly costs.
+- [Sell a home](https://www.keytogta.ca/sell) - Request a comparable sales review and estimate proceeds.
 
 ## Who this is for
 

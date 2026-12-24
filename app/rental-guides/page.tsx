@@ -1,3 +1,4 @@
+import StationLinks from "../components/StationLinks";
 import type { Metadata } from "next";
 import { socialMetadata } from "../lib/social-metadata";
 import Link from "next/link";
@@ -199,6 +200,7 @@ export default function RentalGuidesPage() {
         </div>
       </section>
 
+      <div className="px-6"><StationLinks /></div>
       <section aria-labelledby="featured-renter-tool" className="px-6 pb-9">
         <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-4 rounded-3xl border border-[#CEDBD5] bg-[#E9F1ED] p-5 md:p-7">
           <div>

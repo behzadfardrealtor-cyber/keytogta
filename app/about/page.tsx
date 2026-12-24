@@ -9,7 +9,7 @@ const pagePath = "/about";
 const pageUrl = `${siteUrl}${pagePath}`;
 const title = "About Key to GTA | KeyToGTA.ca";
 const description =
-  "Behzad Fard is a licensed Ontario real estate agent helping renters and buyers across Toronto and the GTA.";
+  "Behzad Fard is a licensed Ontario real estate agent helping renters, buyers and sellers across Toronto and the GTA.";
 
 export const metadata: Metadata = {
   title,
@@ -22,9 +22,9 @@ export const metadata: Metadata = {
 
 const differentiators = [
   {
-    label: "Research, not filler",
+    label: "Local comparisons",
     detail:
-      "Every area guide and content page on this site cites real, current sources - liv.rent and Zumper rent data, CMHC vacancy figures, TRREB market stats, Statistics Canada demographic data, and Ontario's Residential Tenancies Act and Human Rights Code - instead of generic rental advice that could apply to any city.",
+      "Compare monthly costs for two homes, check transit connections near a rental, or ask me to research comparable sales for your property.",
   },
   {
     label: "The Rental Readiness tool",
@@ -126,12 +126,8 @@ export default function AboutPage() {
           </h1>
 
           <p className="mt-8 max-w-3xl leading-8 text-[#17313A]/72">
-            Key to GTA is a rental and real estate guidance site for the
-            GTA, built to give renters and newcomers clear, research-backed
-            information before they apply - not just another listings
-            aggregator. Every guide on this site is connected to a real
-            service: the Rental Readiness tool, and direct contact with a
-            licensed agent, not a call centre or a resold lead.
+            I help Toronto and GTA renters, buyers and sellers compare homes, prepare for viewings and plan their next move.
+            You can <Link href="/buy" className="underline">start a home search</Link>, <Link href="/sell" className="underline">request a home evaluation</Link> or <Link href="/#rental-inquiry" className="underline">ask for rental options</Link>.
           </p>
 
           <div className="mt-12 rounded-[2rem] border border-[#E8E4DD] bg-white p-8 shadow-[0_18px_50px_rgba(23,49,58,.06)]">

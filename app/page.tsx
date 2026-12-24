@@ -5,15 +5,19 @@ import AreaGuidesSection from "./components/AreaGuidesSection";
 import ContactSection from "./components/ContactSection";
 import FAQSection from "./components/FAQSection";
 import FooterSection from "./components/FooterSection";
-import HeroImageSlideshow from "./components/HeroImageSlideshow";
-import ImageWithFallback from "./components/ImageWithFallback";
+import Image from "next/image";
+import SiteHeader, { Agent } from "./components/SiteHeader";
+import StationLinks from "./components/StationLinks";
 import RentalInquirySection from "./components/RentalInquirySection";
-import { LazyRentalReadinessSection, LazyReviewsSection } from "./components/LazySections";
+import {
+  LazyRentalReadinessSection,
+  LazyReviewsSection,
+} from "./components/LazySections";
 import ServicesSection from "./components/ServicesSection";
 
-const title = "Toronto & GTA Condo and House Rentals | Key to GTA";
+const title = "Toronto & GTA Real Estate | Rent, Buy or Sell | Key to GTA";
 const description =
-  "Compare rental costs, explore Toronto and GTA neighbourhoods, or ask Behzad Fard for a condo or house shortlist based on your budget and move-in date.";
+  "Rent or buy a condo or house in Toronto and the GTA, compare monthly costs or request a home evaluation with Behzad Fard, Property.ca Inc., Brokerage.";
 
 export const metadata: Metadata = {
   title,
@@ -42,7 +46,14 @@ const jsonLd = {
     postalCode: "L4J 0A7",
     addressCountry: "CA",
   },
-  areaServed: ["North York", "Vaughan", "Richmond Hill", "Markham", "Scarborough", "Toronto"],
+  areaServed: [
+    "North York",
+    "Vaughan",
+    "Richmond Hill",
+    "Markham",
+    "Scarborough",
+    "Toronto",
+  ],
   worksFor: {
     "@type": "Organization",
     name: "Property.ca Inc., Brokerage",
@@ -58,174 +69,92 @@ export default function Home() {
           __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c"),
         }}
       />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none fixed inset-0 z-0 overflow-hidden"
-      >
-        <div
-          className="absolute -inset-10 bg-[url('/hero-skyline-bg.jpg')] bg-cover bg-center opacity-[0.42] grayscale-[20%] md:opacity-[0.46]"
-          style={{
-            maskImage:
-              "radial-gradient(ellipse 145% 115% at 30% 68%, black 0%, black 50%, transparent 92%)",
-            WebkitMaskImage:
-              "radial-gradient(ellipse 145% 115% at 30% 68%, black 0%, black 50%, transparent 92%)",
-            maskRepeat: "no-repeat",
-            WebkitMaskRepeat: "no-repeat",
-            maskSize: "100% 100%",
-            WebkitMaskSize: "100% 100%",
-          }}
+      <SiteHeader />
+      <section className="relative isolate overflow-hidden bg-[#102a32] text-white">
+        <Image
+          src="/hero-condo.jpg"
+          fill
+          preload
+          sizes="100vw"
+          alt=""
+          className="absolute inset-0 -z-20 object-cover object-[65%_center]"
         />
-      </div>
-      <div
-        aria-hidden="true"
-        className="pointer-events-none fixed inset-0 z-0 bg-[linear-gradient(160deg,rgba(247,247,242,0.22)_0%,rgba(255,255,255,0.17)_48%,rgba(220,232,227,0.24)_100%)]"
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none fixed inset-0 z-0 bg-[radial-gradient(circle_at_18%_14%,rgba(47,111,107,0.18),transparent_32%),radial-gradient(circle_at_85%_82%,rgba(47,111,107,0.14),transparent_34%),linear-gradient(90deg,rgba(247,247,242,0.19)_0%,rgba(255,255,255,0.14)_44%,rgba(220,232,227,0.13)_100%)]"
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none fixed inset-x-0 bottom-0 z-0 h-1/2 bg-gradient-to-t from-[#F7F7F2]/80 via-[#F7F7F2]/42 to-transparent"
-      />
-      <div className="relative z-10">
-      <header className="sticky top-0 z-50 border-b border-[#E8E4DD] bg-white/95 px-4 py-3 sm:px-6 sm:py-4 backdrop-blur-xl">
-        <div className="mx-auto flex max-w-7xl items-center justify-between">
-          <Link href="/" className="flex items-center gap-3">
-            <span className="flex h-10 w-10 items-center justify-center rounded-xl border border-[#2F6F6B]/20 bg-[#DCE8E3] text-base font-bold text-[#17313A] shadow-[inset_0_1px_0_rgba(255,255,255,0.80),0_12px_28px_rgba(23,49,58,0.08)]">
-              K
-            </span>
-            <span className="text-base font-semibold tracking-tight text-[#17313A]">
-              Key to GTA
-            </span>
-          </Link>
-
-          <nav className="hidden items-center gap-3 text-xs text-[#17313A]/72 lg:flex lg:gap-7 lg:text-sm">
-            <a href="#areas" className="hover:text-[#17313A]">Areas</a>
-            <a href="#process" className="hover:text-[#17313A]">Process</a>
-            <a href="#services" className="hover:text-[#17313A]">Services</a>
-            <a href="#rental-match" className="hover:text-[#17313A]">Rental Readiness</a>
-            <a href="#faq" className="hover:text-[#17313A]">FAQ</a>
-            <a href="#contact" className="hover:text-[#17313A]">Contact</a>
-          </nav>
-
-          <a
-            href="#rental-inquiry"
-            className="rounded-full bg-[#2F6F6B] px-4 py-2.5 text-xs font-semibold text-white shadow-[0_16px_34px_rgba(47,111,107,.20)] transition hover:scale-[1.03] hover:bg-[#17313A] lg:px-6 lg:py-3 lg:text-sm"
-          >
-            <span className="sm:hidden">Ask Behzad →</span><span className="hidden sm:inline">Request Rental Options →</span>
-          </a>
-        </div>
-      </header>
-
-      <section className="relative px-6 pb-8 pt-4 md:pb-8 md:pt-5">
-        <div className="absolute left-6 right-6 top-6 h-px bg-gradient-to-r from-transparent via-[#2F6F6B]/22 to-transparent" />
-        <div className="absolute left-[-12rem] top-0 h-[35rem] w-[35rem] rounded-full bg-[#E8E4DD]/60 blur-3xl" />
-        <div className="absolute right-[-10rem] top-20 h-[30rem] w-[30rem] rounded-full bg-[#DCE8E3]/70 blur-3xl" />
-        <div className="absolute bottom-[-10rem] left-[20%] h-[26rem] w-[26rem] rounded-full bg-white/70 blur-3xl" />
-
-        <div className="relative mx-auto grid max-w-7xl gap-8 lg:grid-cols-2 lg:items-start">
-          <div className="lg:pt-1">
-            <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-[#E8E4DD] bg-white/78 px-4 py-2 text-xs font-semibold uppercase tracking-[0.16em] text-[#17313A]/76 shadow-sm">
-              CURATED GTA RENTALS - LICENSED AGENT
-            </div>
-
-            <h1 className="max-w-4xl text-4xl font-black leading-[0.95] tracking-[-0.05em] md:text-5xl lg:text-5xl xl:text-5xl 2xl:text-6xl">
-              Find a Toronto or GTA rental{" "}
-              <span className="text-[#2F6F6B]">
-                that fits your budget.
-              </span>
-            </h1>
-
-            <p className="mt-3 max-w-2xl text-base leading-6 text-[#17313A]/72 md:text-lg">
-              Tell me your area and move-in date. I’ll shortlist condos or houses, help you compare the monthly costs and arrange viewings for the places you like.
-            </p>
-
-            <div className="mt-4 flex flex-col items-stretch gap-3 sm:flex-row sm:items-center">
-              <a
-                href="#rental-inquiry"
-                className="inline-flex min-h-14 items-center justify-center rounded-full bg-[#2F6F6B] px-8 py-4 text-center text-base font-extrabold text-white shadow-[0_18px_38px_rgba(47,111,107,.24)] ring-1 ring-[#2F6F6B]/20 transition hover:scale-[1.03] hover:bg-[#17313A] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#2F6F6B] sm:w-auto"
+        <div className="absolute inset-0 -z-10 bg-[linear-gradient(90deg,rgba(9,31,38,0.96),rgba(9,31,38,.72)_47%,rgba(9,31,38,.14)),linear-gradient(0deg,rgba(9,31,38,.7),transparent)]" />
+        <div className="mx-auto max-w-7xl px-5 py-10 sm:px-8 md:py-16">
+          <p className="text-xs font-bold uppercase tracking-[.22em] text-[#c7ede2]">
+            Toronto &amp; Greater Toronto Area
+          </p>
+          <h1 className="mt-4 max-w-3xl text-[2.6rem] font-bold leading-[1.04] tracking-[-.045em] sm:text-6xl md:text-7xl">
+            Rent, buy or sell
+            <br />a home in the GTA.
+          </h1>
+          <p className="mt-5 max-w-xl text-base leading-7 text-white/95 md:text-lg">
+            Send me a listing you like, tell me what you need, or ask what
+            similar homes have sold for in your neighbourhood.
+          </p>
+          <div className="mt-7 grid max-w-4xl gap-2 sm:grid-cols-3 sm:gap-3">
+            {[
+              ["Rent", "#rental-inquiry", "Get a rental shortlist"],
+              ["Buy", "/buy", "Find homes in your budget"],
+              ["Sell", "/sell", "Request a home evaluation"],
+            ].map(([label, href, detail]) => (
+              <Link
+                key={href}
+                href={href}
+                className="group grid grid-cols-[4rem_1fr_auto] items-center gap-1 rounded-xl bg-white px-4 py-4 text-[#17313A] hover:bg-[#DCEDE6] focus-visible:outline-white sm:grid-cols-[1fr_auto] sm:p-5"
               >
-                Request Rental Options →
-              </a>
-
-              <a
-                href="#areas"
-                className="inline-flex min-h-14 items-center justify-center rounded-full border border-[#2F6F6B]/28 px-7 py-4 text-center font-semibold text-[#17313A] transition hover:bg-[#DCE8E3]"
-              >
-                Explore Areas
-              </a>
-            </div>
-            <p className="mt-3 text-sm text-[#17313A]/85">
-              Have a question first? <a href="#contact" className="font-semibold underline underline-offset-2">Contact Behzad directly</a>. Need a checklist? <Link href="/rental-guides" className="font-semibold text-[#215E56] underline underline-offset-2">Browse rental guides</Link>.
-            </p>
-            <p className="mt-4 text-sm text-[#17313A]/72">
-              راهنمای فارسی:{" "}
-              <Link href="/fa/rental-documents-toronto" lang="fa" dir="rtl" className="font-semibold text-[#2F6F6B] underline underline-offset-2">
-                مدارک اجاره خانه و کاندو در تورنتو
+                <strong className="text-xl tracking-tight sm:text-2xl">
+                  {label}
+                </strong>
+                <span className="text-sm text-[#385853] sm:col-span-2 sm:row-start-2">
+                  {detail}
+                </span>
+                <span
+                  aria-hidden="true"
+                  className="text-xl text-[#215E56] motion-safe:transition-transform group-hover:translate-x-1"
+                >
+                  →
+                </span>
               </Link>
-            </p>
-
-            <Link href="/gta-rental-cost-calculator" className="group mt-5 block rounded-3xl bg-[#17313A] p-5 text-white shadow-lg focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#215E56]">
-              <span className="text-xs font-bold uppercase tracking-widest text-[#B8DFD0]">Compare two rentals · Example</span>
-              <h2 className="mt-2 text-xl font-bold">Can $2,425 rent cost less than $2,300?</h2>
-              <div className="mt-4 grid gap-2 text-sm tabular-nums">
-                <div className="flex flex-wrap justify-between gap-1"><span>$2,300 + $155 parking + $80 bills</span><strong>$2,535/mo</strong></div>
-                <div className="flex flex-wrap justify-between gap-1 text-[#B8DFD0]"><span>$2,425 incl. parking + $55 bills</span><strong>$2,480/mo</strong></div>
-              </div>
-              <p className="mt-4 border-t border-white/20 pt-3 text-sm">The second saves $55 a month. <span className="font-bold underline underline-offset-4 group-hover:text-[#B8DFD0]">Compare your numbers →</span></p>
-            </Link>
+            ))}
           </div>
-
-          <div className="grid gap-4">
-            <div className="relative">
-              <div className="float-slow relative h-[19rem] w-full overflow-hidden rounded-[2rem] border border-[#E8E4DD] bg-white shadow-2xl md:h-[22rem] lg:h-[18rem] xl:h-[20rem] 2xl:h-[22rem]">
-                <HeroImageSlideshow />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#17313A]/82 via-[#17313A]/18 to-transparent" />
-
-                <div className="absolute left-5 top-5 rounded-2xl bg-white/90 px-5 py-4 text-[#17313A] shadow-xl backdrop-blur">
-                  <p className="text-sm text-[#17313A]/60">Curated for</p>
-                  <p className="font-bold">You</p>
-                </div>
-
-                <div className="absolute bottom-5 left-5 rounded-2xl bg-[#17313A]/90 p-5 text-white shadow-xl backdrop-blur">
-                  <h3 className="text-xl font-bold">GTA Condo Living</h3>
-                  <p className="mt-1 text-sm text-white/60">Find the right fit in the right area.</p>
-                </div>
-              </div>
-
-              <div className="float-side static mt-3 rounded-2xl border border-[#2F6F6B]/24 bg-white/94 p-4 text-[#17313A] shadow-[0_18px_45px_rgba(23,49,58,.14)] backdrop-blur sm:absolute sm:-bottom-5 sm:right-[-1rem] sm:mt-0">
-                <p className="font-bold">Rental plan note</p>
-                <p className="text-sm text-[#17313A]/62">Shortlist after profile review</p>
-              </div>
-            </div>
-
-            <div className="glass-card order-first rounded-[2rem] p-6 text-center lg:order-last lg:flex lg:items-center lg:gap-4 lg:p-4 lg:text-left 2xl:block 2xl:p-6 2xl:text-center">
-              <div className="relative mx-auto h-28 w-28 overflow-hidden rounded-full border-2 border-[#2F6F6B]/32 bg-white lg:mx-0 lg:h-20 lg:w-20 lg:shrink-0 2xl:mx-auto 2xl:h-28 2xl:w-28">
-                <ImageWithFallback
-                  src="/behzad.jpg"
-                  alt="Behzad Fard"
-                  fill
-                  sizes="112px"
-                  className="object-cover"
-                />
-              </div>
-              <div>
-                <h3 className="mt-4 text-2xl font-bold text-[#2F6F6B] lg:mt-0 2xl:mt-4">Behzad Fard</h3>
-                <p className="text-sm text-[#17313A]/80">Real Estate Agent | Property.ca Inc., Brokerage</p>
-                <p className="mt-3 text-sm leading-6 text-[#17313A]/58 lg:mt-1 2xl:mt-3">
-                  Helping newcomers and tenants make confident rental decisions across the GTA.
-                </p>
-              </div>
-            </div>
+          <div className="mt-7">
+            <Agent />
           </div>
         </div>
-
-        <LazyReviewsSection />
-        <p className="relative mx-auto mt-4 max-w-7xl text-sm">Worked with Behzad? <Link href="/review" className="font-semibold text-[#215E56] underline underline-offset-4">Share your experience</Link></p>
       </section>
-
+      <section className="mx-auto max-w-7xl px-5 py-5 sm:px-8">
+        <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-4 border-b border-[#17313A]/15 pb-5 text-sm font-semibold text-[#215E56]">
+          <Link href="#areas" className="hover:underline">
+            Explore rental areas →
+          </Link>
+          <Link href="/gta-rental-cost-calculator" className="hover:underline">
+            Compare two rents with parking &amp; bills →
+          </Link>
+          <Link
+            href="/fa/rental-documents-toronto"
+            lang="fa"
+            dir="rtl"
+            className="hover:underline"
+          >
+            راهنمای فارسی مدارک اجاره ←
+          </Link>
+        </div>
+        <StationLinks />
+      </section>
       <RentalInquirySection />
+      <section className="px-6 pb-12">
+        <LazyReviewsSection />
+        <p className="mx-auto mt-4 max-w-7xl text-sm">
+          Worked with Behzad?{" "}
+          <Link
+            href="/review"
+            className="font-semibold text-[#215E56] underline underline-offset-4"
+          >
+            Share your experience
+          </Link>
+        </p>
+      </section>
 
       <AreaGuidesSection />
 
@@ -238,7 +167,6 @@ export default function Home() {
       <ContactSection />
 
       <FooterSection variant="light" />
-          </div>
-</main>
+    </main>
   );
 }

@@ -1,3 +1,4 @@
+import StationLinks from "../../components/StationLinks";
 import RentalContact from "../../components/RentalContact";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -337,6 +338,7 @@ export default async function AreaPage({
             </h2>
           </div>
 
+          <StationLinks area={area} />
           {page.rentDetail && (
             <div className="mt-8">
               <h2 className="text-2xl font-bold">Understanding the rent figure</h2>
