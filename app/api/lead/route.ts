@@ -1,3 +1,5 @@
+import { leadSourceUrl } from "../../lib/lead-source";
+
 // The browser cannot inspect an Apps Script response because its web app does
 // not return CORS headers. This same-origin route checks the actual response.
 const LEAD_SCRIPT_URL =
@@ -66,6 +68,12 @@ export async function POST(request: Request) {
   )) return failure(400);
   if (isSubscriber && (typeof fields.email !== "string" || !fields.email.includes("@") || fields.consent !== true)) {
     return failure(400);
+  }
+
+  if (isLead) {
+    fields.sourceUrl = leadSourceUrl(
+      kind, request.headers.get("referer"), fields.sourceUrl, new URL(request.url).origin,
+    );
   }
 
   try {
