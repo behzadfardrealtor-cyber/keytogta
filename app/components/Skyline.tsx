@@ -24,46 +24,39 @@ const windows = [
 
 export default function Skyline() {
   return (
-    <>
-      <div className="skyline-art" aria-hidden="true">
-        <div className="skyline-frame">
-          <Image
-            src="/hero-skyline-dusk.webp"
-            fill
-            unoptimized
-            preload
-            alt=""
-          />
-          <svg className="skyline-windows" viewBox="0 0 1671 941" focusable="false">
-            <defs>
-              <linearGradient id="apartment-light" x2="0" y2="1">
-                <stop stopColor="#ffffe7" />
-                <stop offset="1" stopColor="#f5aa50" />
-              </linearGradient>
-            </defs>
-            {windows.map(({ x, y, width, height, period, offset }) => (
-              <rect
-                key={x + "-" + y}
-                className="skyline-window"
-                x={x}
-                y={y}
-                width={width}
-                height={height}
-                fill="url(#apartment-light)"
-                style={{
-                  "--period": period + "s",
-                  "--offset": offset + "s",
-                } as CSSProperties}
-              />
-            ))}
-          </svg>
-        </div>
+    <div className="skyline-art" aria-hidden="true">
+      <div className="skyline-frame">
+        <Image
+          src="/hero-skyline-dusk.webp"
+          fill
+          unoptimized
+          preload
+          alt=""
+        />
+        <svg className="skyline-windows" viewBox="0 0 1671 941" focusable="false">
+          <defs>
+            <linearGradient id="apartment-light" x2="0" y2="1">
+              <stop stopColor="#ffffe7" />
+              <stop offset="1" stopColor="#f5aa50" />
+            </linearGradient>
+          </defs>
+          {windows.map(({ x, y, width, height, period, offset }) => (
+            <rect
+              key={x + "-" + y}
+              className="skyline-window"
+              x={x}
+              y={y}
+              width={width}
+              height={height}
+              fill="url(#apartment-light)"
+              style={{
+                "--period": period + "s",
+                "--offset": offset + "s",
+              } as CSSProperties}
+            />
+          ))}
+        </svg>
       </div>
-      <label className="skyline-control">
-        <input type="checkbox" className="sr-only" defaultChecked />
-        <span className="skyline-switch" aria-hidden="true" />
-        Animate skyline
-      </label>
-    </>
+    </div>
   );
 }
