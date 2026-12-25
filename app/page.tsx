@@ -5,7 +5,7 @@ import AreaGuidesSection from "./components/AreaGuidesSection";
 import ContactSection from "./components/ContactSection";
 import FAQSection from "./components/FAQSection";
 import FooterSection from "./components/FooterSection";
-import Image from "next/image";
+import Skyline from "./components/Skyline";
 import { areaLinks } from "./home-page-data";
 import ServiceDoors from "./components/ServiceDoors";
 import SiteHeader, { Agent } from "./components/SiteHeader";
@@ -95,7 +95,7 @@ export default function Home() {
       />
       <SiteHeader />
       <section className="skyline">
-        <Image src="/hero-skyline-bg.jpg" fill unoptimized preload alt="" className="city-image" />
+        <Skyline />
         <div className="estate-wrap">
           <p className="kicker">Toronto &amp; Greater Toronto Area</p>
           <h1>Rent, buy or sell<br /><em>a home in the GTA.</em></h1>

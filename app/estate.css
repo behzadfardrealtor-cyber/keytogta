@@ -45,7 +45,81 @@ header:has(.signature) { background: #fcfaf5; color: var(--ink); border-bottom: 
 .masthead nav :is(a:hover,a[aria-current]) { border-bottom-color:var(--brass); color:var(--brass); }
 .masthead a[href^="tel"] { gap:10px; padding:13px 19px; font-weight:560; letter-spacing:.02em; }
 .skyline { position:relative; isolation:isolate; overflow:hidden; background:#162923; color:#fffdf6; }
-.city-image { object-fit:cover; object-position:62% 66%; z-index:-2; }
+/* Keep the window coordinates and image in one cover-sized frame. */
+.skyline-art {
+  --skyline-x: 62%;
+  --skyline-y: 66%;
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  container-type: size;
+  pointer-events: none;
+}
+.skyline-frame {
+  position: absolute;
+  left: var(--skyline-x);
+  top: var(--skyline-y);
+  translate: calc(0% - var(--skyline-x)) calc(0% - var(--skyline-y));
+  width: max(100cqw, calc(100cqh * 1671 / 941));
+  aspect-ratio: 1671 / 941;
+}
+.skyline-windows {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.skyline-window { opacity: 0; filter: drop-shadow(0 0 1px #f3ac68a6); }
+@keyframes apartment-lamp {
+  0%, 18%, 57%, 100% { opacity: 0; }
+  23%, 52% { opacity: .9; }
+}
+.skyline-control { display: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .skyline:has(.skyline-control input:checked) .skyline-window {
+    animation: apartment-lamp var(--period) var(--offset) ease-in-out infinite;
+  }
+  .skyline-control {
+    display: flex;
+    align-items: center;
+    position: absolute;
+    z-index: 1;
+    top: 14px;
+    right: max(4%, calc((100% - 1240px) / 2));
+    gap: 8px;
+    padding: 8px 10px;
+    border: 1px solid #f6e3bf55;
+    border-radius: 4px;
+    background: #132f2adb;
+    color: #fffdf6;
+    cursor: pointer;
+    font-size: 12px;
+    line-height: 1.15;
+  }
+  .skyline-control:has(input:focus-visible) {
+    outline: 2px solid #e9cd99;
+    outline-offset: 3px;
+  }
+  .skyline-switch {
+    position: relative;
+    width: 22px;
+    height: 12px;
+    border-radius: 10px;
+    border: 1px solid #f6e3bf99;
+  }
+  .skyline-switch::before {
+    content: "";
+    position: absolute;
+    width: 6px;
+    height: 6px;
+    top: 2px;
+    left: 2px;
+    border-radius: 50%;
+    background: #fffdf6;
+  }
+  input:checked + .skyline-switch { background: #b79a65; border-color: #b79a65; }
+  input:checked + .skyline-switch::before { translate: 10px; background: #132f2a; }
+}
 .skyline::before { content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#071e1bea 0%,#102722b8 43%,#1027220a 77%),linear-gradient(0deg,#101f20a6,transparent 58%); }
 .skyline .estate-wrap { padding-block:clamp(62px,6.3vw,100px) clamp(124px,10.6vw,166px); }
 .kicker { display:flex; align-items:center; gap:15px; text-transform:uppercase; font-size:12px; letter-spacing:.2em; font-weight:650; color:var(--brass); }
@@ -160,7 +234,8 @@ main:not(.residences) > header:has(.signature) + section > [aria-hidden="true"].
   .masthead > div { gap:9px; }
   .masthead nav { gap:6px; }
   .masthead nav a { font-size:13px; padding:15px 0; }
-  .city-image { object-position:76% center; }
+  .skyline-art { --skyline-x: 76%; --skyline-y: 50%; }
+  .skyline-control { top: 8px; }
   .skyline::before { background:linear-gradient(100deg,#0a211ecc,#0a211e52 98%),linear-gradient(0deg,#10221feb,transparent 80%); }
   .skyline .estate-wrap { padding-block:42px 76px; }
   .kicker { gap:10px;font-size:10px;letter-spacing:.14em; }
