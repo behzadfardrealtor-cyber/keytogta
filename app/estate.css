@@ -191,7 +191,7 @@ main:not(.residences) > header:has(.signature) + section > [aria-hidden="true"].
   header:has(.signature):not(.masthead) > div { gap:9px; }
   header:has(.signature):not(.masthead) > div > a:not(.signature) { padding:10px 11px; font-size:12px; text-align:center; line-height:1.35; max-width:48%; }
   .masthead > div { gap:9px; }
-  .masthead nav { gap:6px; }
+  header.masthead nav { gap:5px; }
   .masthead nav a { font-size:13px; padding:15px 0; }
   .skyline-art { --skyline-x: 76%; --skyline-y: 50%; }
   .skyline::before { background:linear-gradient(100deg,#0a211ecc,#0a211e52 98%),linear-gradient(0deg,#10221feb,transparent 80%); }
@@ -223,6 +223,7 @@ main:not(.residences) > header:has(.signature) + section > [aria-hidden="true"].
   .testimonials a { width:100%; }
 }
 @media(max-width:360px) {
+  .masthead nav a { font-size:12px; }
   .masthead a[href^="tel"] { padding:10px; }
   .masthead a[href^="tel"] svg { display:none; }
   .doors a { gap:12px; padding:12px; }

@@ -28,6 +28,8 @@ export default function FooterSection({ variant = "dark" }: FooterSectionProps) 
           <p>© 2026 Key to GTA. Toronto & GTA real estate.</p>
           <nav aria-label="Footer services" className="flex flex-wrap gap-5 font-bold">
             <Link href="/#rental-inquiry" className={linkClassName}>Rent</Link>
+            <Link href="/blog" className={linkClassName}>Blog</Link>
+            <Link href="/rent-vs-buy-calculator" className={linkClassName}>Rent vs buy</Link>
             <Link href="/buy" className={linkClassName}>Buy a home</Link>
             <Link href="/sell" className={linkClassName}>Sell a home</Link>
           </nav>

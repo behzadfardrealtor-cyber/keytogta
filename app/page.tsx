@@ -109,6 +109,7 @@ export default function Home() {
       <nav className="quick-paths estate-wrap" aria-label="Rental resources">
         <Link href="#areas">Explore rental areas ↓</Link>
         <Link href="/gta-rental-cost-calculator">Compare rents with parking &amp; bills →</Link>
+        <Link href="/rent-vs-buy-calculator">Rent vs buy calculator →</Link>
         <Link href="/fa/rental-documents-toronto" lang="fa" dir="rtl">راهنمای فارسی مدارک اجاره ←</Link>
       </nav>
       <AreaGuidesSection />
@@ -127,6 +128,15 @@ export default function Home() {
         </p>
       </section>
 
+      <section className="estate-wrap pb-16">
+        <p className="kicker">Toronto real estate blog</p>
+        <h2 className="my-5 text-4xl">Before you make an offer</h2>
+        <nav className="district-foot">
+          <Link href="/blog/toronto-condo-parking-rent">Is parking included worth it? →</Link>
+          <Link href="/blog/toronto-condo-fees">Compare condo fees →</Link>
+          <Link href="/blog/selling-toronto-condo-net-proceeds">Estimate sale proceeds →</Link>
+        </nav>
+      </section>
       <ServicesSection />
 
       <LazyRentalReadinessSection />

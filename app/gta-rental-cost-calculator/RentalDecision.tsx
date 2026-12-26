@@ -25,10 +25,11 @@ function budget(d:Decision) {
   return d.room===null?"":d.room===0?"At your monthly budget":fmt(Math.abs(d.room))+(d.room>0?" below":" above")+" your monthly budget";
 }
 
-export default function RentalDecision({a,b,cap,staying}:{
+export default function RentalDecision({a,b,cap,staying,months,setMonths}:{
+  months:number; setMonths:(months:number)=>void;
   a:RentalQuote; b?:RentalQuote; cap:number|null; staying:boolean;
 }) {
-  const months=12;
+
   const [copied,setCopied]=useState("");
   const base=decisionForRental(a,months,cap);
   const other=b?decisionForRental(b,months,cap,base.total):null;
@@ -37,7 +38,7 @@ export default function RentalDecision({a,b,cap,staying}:{
   const rows=[{label:staying?"Current home":b?"Rental A":"Your rental",d:first,q:a},
     ...(b && other?[{label:staying?"New home":"Rental B",d:other,q:b}]:[])];
   const gap=first.change??0;
-  const period="12 months";
+  const period=months===1?"1 month":months+" months";
   const income=(d:Decision)=>fmt(Math.round(d.monthly*12/35)*100);
   const lower=gap>0?0:1;
   const target=staying?1:!other?0:gap===0?(other.parking>first.parking?1:0):1-lower;
@@ -87,7 +88,7 @@ export default function RentalDecision({a,b,cap,staying}:{
   const download=()=>{
     const text=["KEY TO GTA · "+period,headline,summary,assumptions,
       ...rows.flatMap(r=>["",r.label,...lines(r.q).map(pair=>pair.join(": ")), "Monthly: "+fmt(r.d.monthly),
-        "Gross annual income at 35% of pay (recurring costs only, not an approval rule): "+income(r.d),"First 12 months: "+fmt(r.d.firstYear),budget(r.d)]),
+        "Gross annual income at 35% of pay (recurring costs only, not an approval rule): "+income(r.d),period+": "+fmt(r.d.total),budget(r.d)]),
       ...missing.map(s=>"Not entered — "+s),"","Scenarios, not offer advice:",...suggestions,"",focus.label,message,
       "Planning estimate only. Not a valuation or prediction of approval.","Behzad Fard · Real Estate Agent · Property.ca Inc., Brokerage"].join("\n");
     const url=URL.createObjectURL(new Blob([text],{type:"text/plain;charset=utf-8"}));
@@ -95,6 +96,21 @@ export default function RentalDecision({a,b,cap,staying}:{
     document.body.appendChild(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);
   };
   return <section id="rental-decision" tabIndex={-1} data-clarity-mask="true" aria-label="Rental cost results" className="mt-5 scroll-mt-4 space-y-3 [overflow-wrap:anywhere]">
+    <div className="rounded-md border border-[#b4cec4] bg-white p-4">
+      <label htmlFor="stay-length" className="flex flex-wrap justify-between gap-2 font-semibold">
+        How long would you stay? <span>{period}</span>
+      </label>
+      <input id="stay-length" type="range" min="1" max="60" step="1" value={months}
+        aria-valuetext={period} onChange={e=>setMonths(Number(e.target.value))}
+        className="my-2 h-8 w-full cursor-pointer accent-[#215E56]" />
+      <div className="flex flex-wrap gap-2">
+        {[3,6,12,24,36,60].map(n=><button key={n} type="button" aria-pressed={months===n}
+          onClick={()=>setMonths(n)} className="min-h-11 rounded border border-[#b4cec4] px-3 text-sm aria-pressed:bg-[#132f2a] aria-pressed:text-white">{n} mo</button>)}
+      </div>
+      <p className="mt-3 text-sm">Monthly costs stay constant. Moving costs count once. Adjust the slider to test a shorter or longer stay.</p>
+      {stay?.firstSavingMonth && !uncertain && !noSetup && stay.firstSavingMonth>months &&
+        <p className="mt-3 font-semibold">{rows[stay.lowerMonthly==="A"?0:1].label} would first cost less in month {stay.firstSavingMonth}, beyond this stay.</p>}
+    </div>
     <div className="rent-result rounded-3xl bg-[#153941] p-5 text-white sm:p-7">
       <div aria-live="polite" aria-atomic="true">
         <p className="text-xs font-bold uppercase tracking-widest text-[#BDE4D2]">{partial?"Partial estimate":"Your estimate"} · {period}</p>
@@ -113,7 +129,7 @@ export default function RentalDecision({a,b,cap,staying}:{
           <p className="text-sm font-semibold text-[#C9EBD9]">{r.label}</p>
           <div className="flex flex-wrap items-baseline justify-between gap-x-2">
             <strong className="text-xl tabular-nums">{fmt(r.d.monthly)}/mo</strong>
-            <span className="text-sm">{fmt(r.d.total)} first year</span>
+            <span className="text-sm">{fmt(r.d.total)} over {period}</span>
           </div>
           <div className="income-guide">
             <span>Gross annual income at 35%</span>
@@ -122,7 +138,7 @@ export default function RentalDecision({a,b,cap,staying}:{
           </div>
           {cap!==null && <p className="mt-1 text-sm">{budget(r.d)}{partial?" so far":""}</p>}
           <details className="mt-1 text-sm"><summary className="cursor-pointer py-2 underline underline-offset-4">Cost breakdown</summary>
-            {[...lines(r.q),["Average incl. setup",fmt(r.d.average)+"/mo"],["First 12 months",fmt(r.d.firstYear)]].map(([k,v])=>
+            {[...lines(r.q),["Average incl. setup",fmt(r.d.average)+"/mo"],[period,fmt(r.d.total)]].map(([k,v])=>
               <div key={k} className="flex flex-wrap justify-between gap-1 py-1"><span>{k}</span><b>{v}</b></div>)}
           </details>
         </div>)}

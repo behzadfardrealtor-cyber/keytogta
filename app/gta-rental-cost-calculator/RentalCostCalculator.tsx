@@ -79,6 +79,7 @@ export default function RentalCostCalculator({ demo = false }: {demo?:boolean}) 
   const [mode,setMode]=useState<Mode>(demo?"compare":"single");
   const [limit,setLimit]=useState(demo?"2500":"");
 
+  const [months,setMonths]=useState(12);
   const [submitted,setSubmitted]=useState(demo);
   const [sample,setSample]=useState(demo);
   const sent=useRef(new Set<Mode>());
@@ -95,6 +96,7 @@ export default function RentalCostCalculator({ demo = false }: {demo?:boolean}) 
     });
   }
   function load(useSample:boolean) {
+    setMonths(12);
     setSample(useSample);setSubmitted(useSample);setLimit(useSample?"2500":"");
     setA(useSample?exampleQuotes[0]:emptyQuote);setB(useSample?exampleQuotes[1]:emptyQuote);
     setMode(useSample?"compare":"single");
@@ -122,7 +124,7 @@ export default function RentalCostCalculator({ demo = false }: {demo?:boolean}) 
   return <section id="calculator" aria-label="Rental cost calculator" className="scroll-mt-4 rounded-[1.7rem] border border-[#CEDBD5] bg-[#E9F1ED] p-3 sm:p-6">
     <form noValidate onSubmit={calculate} data-clarity-mask="true" className="space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-x-2 px-1">
-        <h2 className="text-xl font-bold tracking-tight">12-month rent check</h2>
+        <h2 className="text-xl font-bold tracking-tight">Compare your rental costs</h2>
         <div className="flex gap-3 text-sm font-semibold text-[#215E56]">
           {!sample && <button type="button" onClick={()=>load(true)} className="min-h-11 underline underline-offset-4">Try an example</button>}
           <button type="button" className="min-h-11 underline underline-offset-4" onClick={()=>load(false)}>{sample?"Clear example":"Reset"}</button>
@@ -149,7 +151,7 @@ export default function RentalCostCalculator({ demo = false }: {demo?:boolean}) 
       </div>
       <p className="text-xs leading-5 text-[#435C56]">CAD · Only rent is required to start. Your budget is for housing bills and rent, after everyday expenses and savings.</p>
     </form>
-    {submitted && valid && <RentalDecision a={home} b={compare?b:undefined} cap={cap} staying={staying}/>}
+    {submitted && valid && <RentalDecision months={months} setMonths={setMonths} a={home} b={compare?b:undefined} cap={cap} staying={staying}/>}
     <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-[#B3CAC0] pt-4">
       <p className="max-w-md text-sm">Want help checking a listing? Your calculator entries won’t be added to the inquiry.</p>
       <Link href="/?topic=rental-cost#rental-inquiry" onClick={()=>trackEvent("rental_inquiry_cta_click",{source_page:"/gta-rental-cost-calculator",placement:"calculator_end"})}

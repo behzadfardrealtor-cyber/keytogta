@@ -188,7 +188,12 @@ export default function PropertyPage({ mode }: { mode: Mode }) {
           </div>
         </section>
         <div className="grid items-start gap-9 lg:grid-cols-[1.35fr_1fr]">
-          <CostComparison buy={buy} />
+          <div className="min-w-0">
+            <CostComparison buy={buy} />
+            <Link className="mt-5 block font-semibold underline" href={buy ? "/rent-vs-buy-calculator" : "/blog/selling-toronto-condo-net-proceeds"}>
+              {buy ? "Compare buying with renting over time" : "See a worked example of net sale proceeds"} →
+            </Link>
+          </div>
           <section className="py-3">
             <h2 className="mb-5 text-3xl font-bold tracking-tight">
               {buy ? "Buying a home" : "Selling a home"} in the GTA

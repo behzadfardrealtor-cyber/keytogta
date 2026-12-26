@@ -1,5 +1,7 @@
 import type { MetadataRoute } from "next";
 
+import { posts } from "./blog/posts";
+
 const BASE_URL = "https://www.keytogta.ca";
 
 const areaSlugs = [
@@ -12,6 +14,9 @@ const areaSlugs = [
 ];
 
 const contentPages = [
+  "blog",
+  ...posts.map(post => "blog/" + post.slug),
+  "rent-vs-buy-calculator",
   "buy",
   "sell",
   "rent/near/vmc",
@@ -58,7 +63,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     {
       url: BASE_URL + "/gta-rental-cost-calculator",
-      lastModified: "2026-12-13",
+      lastModified: "2026-12-25",
     },
     ...areaSlugs.map((slug) => ({
       url: BASE_URL + "/rent/" + slug,

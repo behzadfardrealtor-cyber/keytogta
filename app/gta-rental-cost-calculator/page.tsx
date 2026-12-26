@@ -68,6 +68,10 @@ export default function RentalCostPage() {
         </section>
 
         <RentalCostCalculator />
+        <nav className="district-foot">
+          <Link href="/blog/toronto-condo-parking-rent">See when parking changes the answer →</Link>
+          <Link href="/rent-vs-buy-calculator">Rent vs buy calculator →</Link>
+        </nav>
 
         <article className="mt-12 max-w-4xl space-y-10 leading-7">
           <section aria-labelledby="cost-example">

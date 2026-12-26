@@ -14,7 +14,7 @@ export function Signature() {
   );
 }
 
-export default function SiteHeader({ active }: { active?: "buy" | "sell" | "rent" | "guides" | "about" }) {
+export default function SiteHeader({ active }: { active?: "buy" | "sell" | "rent" | "guides" | "about" | "blog" }) {
   return (
     <header className="masthead">
       <div className="estate-wrap">
@@ -26,6 +26,7 @@ export default function SiteHeader({ active }: { active?: "buy" | "sell" | "rent
             ["sell", "/sell", "Sell"],
             ["areas", "/#areas", "Areas"],
             ["guides", "/rental-guides", "Guides"],
+            ["blog", "/blog", "Blog"],
             ["about", "/about", "About"],
           ].map(([id, href, label]) => (
             <Link key={id} href={href} aria-current={id === active ? "page" : undefined}>{label}</Link>
