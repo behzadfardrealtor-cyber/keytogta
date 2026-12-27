@@ -24,6 +24,11 @@ export default function Blog() {
           <p>{post.intro}</p>
         </Link>)}
       </div>
+      <section className="my-10 border-y border-[#d6c7ac] py-7">
+        <h2 className="text-3xl">Rent going up in 2027?</h2>
+        <p className="mt-3 max-w-2xl leading-7">A new apartment that saves $75 a month takes a year to cover a $900 move. Compare the new rent on your notice with the full cost of moving before you give notice.</p>
+        <Link className="mt-3 inline-block py-2 font-semibold underline underline-offset-4" href="/toronto-rent-increase-2027">Check the Ontario guideline and compare staying with moving →</Link>
+      </section>
       <nav className="district-foot">
         <Link href="/rent-vs-buy-calculator">Rent vs buy calculator →</Link>
         <Link href="/gta-rental-cost-calculator">Compare two rentals →</Link>

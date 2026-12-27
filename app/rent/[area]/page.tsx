@@ -39,6 +39,8 @@ const areaPages: Record<string, AreaPageData> = {
   "north-york": {
     name: "North York",
     title: "North York Condo Rentals",
+    metaTitle: "Condos for Rent in North York | Subway & Parking Guide",
+    metaDescription: "Compare Willowdale, Bayview Village and Yonge & Sheppard by subway access and budget. Request a North York rental shortlist with parking and utilities checked.",
     priceRange: "$1,950 - $2,150",
     intro:
       "North York is one of the GTA's most active rental markets - strong subway access, a wide mix of condo stock, and everyday shopping and services close by in most pockets.",
@@ -76,6 +78,8 @@ const areaPages: Record<string, AreaPageData> = {
   vaughan: {
     name: "Vaughan",
     title: "Vaughan Condo Rentals",
+    metaTitle: "Condos for Rent in Vaughan | VMC, Maple & Woodbridge",
+    metaDescription: "Weigh a walk to the VMC subway against driving from Maple or Woodbridge. Compare Vaughan condo rentals and ask which costs are included in the rent.",
     priceRange: "$2,172/month",
     priceLabel: "Q3 2026 leased 1BR condo average",
     intro:
@@ -113,6 +117,8 @@ const areaPages: Record<string, AreaPageData> = {
   "richmond-hill": {
     name: "Richmond Hill",
     title: "Richmond Hill Rentals",
+    metaTitle: "Richmond Hill Rentals | Yonge Street, Langstaff & Oak Ridges",
+    metaDescription: "Compare rental options near Yonge Street, Langstaff and Oak Ridges. Share your commute, budget and move-in date for a Richmond Hill shortlist.",
     priceRange: "$2,299/month",
     priceLabel: "Q3 2026 leased 1BR condo average",
     intro:
@@ -151,6 +157,8 @@ const areaPages: Record<string, AreaPageData> = {
   markham: {
     name: "Markham",
     title: "Markham Condo Rentals",
+    metaTitle: "Condos for Rent in Markham | Downtown, Unionville & Cornell",
+    metaDescription: "Compare Downtown Markham, Unionville and Cornell for your daily commute. Request rentals that match your budget, parking needs and move-in date.",
     priceRange: "$2,281/month",
     priceLabel: "Q3 2026 leased 1BR condo average",
     intro:

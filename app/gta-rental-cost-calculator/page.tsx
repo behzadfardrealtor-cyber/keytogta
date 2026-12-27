@@ -117,6 +117,8 @@ export default function RentalCostPage() {
             <h2 id="next-step" className="text-xl font-bold">Narrow your GTA rental search</h2>
             <p className="mt-2">Once you know what a unit would actually cost you, compare areas by commute, unit type and timing.</p>
             <ul className="mt-3 flex flex-wrap gap-x-5 gap-y-2">
+              <li><Link className={link} href="/toronto-rent-increase-2027">2027 rent increase: stay or move?</Link></li>
+              <li><Link className={link} href="/rent/north-york">North York rental guide</Link></li>
               <li><Link className={link} href="/rent/toronto">Toronto rental guide</Link></li>
               <li><Link className={link} href="/rent/vaughan">Vaughan rental guide</Link></li>
               <li><Link className={link} href="/rent/markham">Markham rental guide</Link></li>
