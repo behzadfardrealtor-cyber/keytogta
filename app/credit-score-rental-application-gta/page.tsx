@@ -9,9 +9,9 @@ const siteUrl = "https://www.keytogta.ca";
 const pagePath = "/credit-score-rental-application-gta";
 const pageUrl = `${siteUrl}${pagePath}`;
 const headline = "What credit score do you need to rent in Ontario?";
-const title = "Credit Score to Rent in Ontario: What Landlords Check";
+const title = "What Credit Score Do You Need to Rent in Ontario?";
 const description =
-  "Ontario law sets no minimum rental credit score. See how credit reports, rental history and references fit a GTA application, including when you have limited Canadian credit history.";
+  "See what GTA landlords look at when they run a credit check, and what you can prepare if your score is low or you have no Canadian credit history.";
 
 export const metadata: Metadata = {
   title,
@@ -598,6 +598,9 @@ export default function CreditScoreRentalApplicationPage() {
               Use the Key to GTA Rental Readiness tool to review your rent
               target, available documents, and next steps before you apply.
             </p>
+            <Link href="/#rental-inquiry" className="mt-5 inline-flex min-h-11 items-center font-semibold text-[#17313A] underline underline-offset-4">
+              Ask Behzad for a GTA rental shortlist <span aria-hidden="true" className="ml-2">→</span>
+            </Link>
           </div>
 
           <div className="rounded-[2rem] bg-[#17313A] p-6 text-white">
