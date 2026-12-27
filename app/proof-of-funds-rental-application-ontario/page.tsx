@@ -83,7 +83,6 @@ export default function ProofOfFundsRentalApplicationPage() {
           <p className="mb-4 text-sm font-bold uppercase tracking-[0.16em] text-[#2F6F6B]">
             Ontario rental applications
           </p>
-          <p className="mb-5 text-sm">Choosing where to rent? <Link href="/rent/vaughan" className={linkClass}>Compare Vaughan rentals</Link>{" · "}<Link href="/rent/markham" className={linkClass}>Compare Markham rentals</Link></p>
           <h1 className="text-4xl font-black leading-tight tracking-tight md:text-5xl">
             Proof of funds for an Ontario rental application: what to show safely
           </h1>
@@ -92,12 +91,13 @@ export default function ProofOfFundsRentalApplicationPage() {
             or could a shorter document answer the question? Here is a practical
             way to prepare a useful file while limiting what you share.
           </p>
+          <a href="#sample-message" className={linkClass}>Jump to a sample reply to your landlord ↓</a>
           <div className="mt-7 flex flex-col items-start gap-3 sm:flex-row sm:items-center">
             <GuideInquiryLink
               placement="hero"
               className="inline-flex min-h-12 items-center justify-center rounded-full bg-[#2F6F6B] px-6 py-3 text-center font-bold text-white hover:bg-[#17313A] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#2F6F6B]"
             >
-              Ask Behzad about my rental application
+              Ask Behzad about a document request
             </GuideInquiryLink>
             <span className="text-sm text-[#17313A]/80">Describe what the landlord asked for. Please leave out account numbers, statements and ID.</span>
           </div>
@@ -341,17 +341,21 @@ export default function ProofOfFundsRentalApplicationPage() {
               <Link href="/rental-documents/checklist-ontario" className={linkClass}>
                 Ontario document checklist
               </Link>{" "}
-              to organize the rest of your application. If you are considering
-              a GTA condo or house rental, Key to GTA can help you review your
-              document preparation and options.
+              to organize the rest of your application.
+            </p>
+            <p className="mt-4">
+              Still looking for a place? Tell me your preferred area, move-in date
+              and monthly budget. I’ll check which rentals fit and whether parking
+              and utilities are included. You can start without uploading documents.
             </p>
             <GuideInquiryLink
               placement="article_end"
               className="mt-6 inline-flex rounded-full bg-[#2F6F6B] px-6 py-3 font-bold text-white hover:bg-[#17313A]"
             >
-              Ask Behzad about my rental application
+              Request a GTA rental shortlist
             </GuideInquiryLink>
           </section>
+          <p className="mb-5 text-sm">Choosing where to rent? <Link href="/rent/vaughan" className={linkClass}>Compare Vaughan rentals</Link>{" · "}<Link href="/rent/markham" className={linkClass}>Compare Markham rentals</Link></p>
         </div>
       </article>
       <FooterSection />

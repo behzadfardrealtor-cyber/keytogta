@@ -56,6 +56,7 @@ export default function RentalInquirySection() {
   const active = useRef(false);
   const attribution = guideTopic === calculatorTopic ? { inquiry_topic: "rental_cost" }
     : guideTopic === "Proof of Funds guide" ? { inquiry_topic: "proof_of_funds" }
+    : guideTopic === "Credit score guide" ? { inquiry_topic: "credit_score" }
     : guideTopic ? { inquiry_topic: "area_guide", source_guide: guideTopic } : {};
 
   useEffect(() => {
@@ -68,6 +69,7 @@ export default function RentalInquirySection() {
     const timeout = window.setTimeout(() => {
       setMounted(true);
       if (search.get("topic") === "proof-of-funds") setGuideTopic("Proof of Funds guide");
+      if (search.get("topic") === "credit-score") setGuideTopic("Credit score guide");
       if (search.get("topic") === "rental-cost") setGuideTopic(calculatorTopic);
       if (area && Object.hasOwn(areas, area)) {
         const stations: Record<string,string> = {
@@ -182,7 +184,9 @@ export default function RentalInquirySection() {
       <div className="mx-auto grid max-w-7xl gap-8 rounded-[2rem] border border-[#E8E4DD] bg-[#DCE8E3]/85 p-6 shadow-[0_20px_60px_rgba(23,49,58,.08)] md:p-10 lg:grid-cols-[0.8fr_1.2fr] lg:items-start">
         <div>
           <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#2F6F6B]">Rental search</p>
-          <h2 className="mt-4 text-3xl font-black leading-tight md:text-4xl">Get a rental shortlist</h2>
+          <h2 className="mt-4 text-3xl font-black leading-tight md:text-4xl">
+            {guideTopic === "Proof of Funds guide" ? "Ask about documents or request a shortlist" : "Get a rental shortlist"}
+          </h2>
           <p className="mt-5 leading-7 text-[#17313A]/80">Tell me where and when you want to move. If you have a listing in mind, add its address in the optional question box.</p>
           <p className="mt-4 text-sm leading-6 text-[#17313A]/80">I’ll reply by email or phone. You don’t need a credit score, proof of income or documents to start.</p>
           {guideTopic && <p className="mt-4 rounded-xl border border-[#2F6F6B]/25 bg-white/80 p-4 text-sm leading-6">{attribution.inquiry_topic === "area_guide" ? "For a shortlist, include your rent limit and any must-haves below." : "Add your question below. Please leave out personal financial details."}</p>}
@@ -264,7 +268,7 @@ export default function RentalInquirySection() {
                   </select>
                 </label>
                 <label className="block text-sm font-semibold md:col-span-2">Anything else Behzad should know?
-                  <textarea className={control} rows={3} maxLength={300} value={form.question} onChange={(e) => update("question", e.target.value)} placeholder="A question about your search, timing, or documents" />
+                  <textarea className={control} rows={3} maxLength={300} value={form.question} onChange={(e) => update("question", e.target.value)} placeholder={guideTopic === "Proof of Funds guide" ? "Example: Would a bank letter work for this listing?" : "A question about your search, timing, or documents"} />
                 </label>
                 </div>
               </details>

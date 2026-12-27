@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import GuideInquiryLink from "../components/GuideInquiryLink";
 import { Signature } from "../components/SiteHeader";
 import FooterSection from "../components/FooterSection";
 import PageViewTracker from "../components/PageViewTracker";
@@ -598,9 +599,9 @@ export default function CreditScoreRentalApplicationPage() {
               Use the Key to GTA Rental Readiness tool to review your rent
               target, available documents, and next steps before you apply.
             </p>
-            <Link href="/#rental-inquiry" className="mt-5 inline-flex min-h-11 items-center font-semibold text-[#17313A] underline underline-offset-4">
+            <GuideInquiryLink topic="credit-score" placement="article_end" className="mt-5 inline-flex min-h-11 items-center font-semibold text-[#17313A] underline underline-offset-4">
               Ask Behzad for a GTA rental shortlist <span aria-hidden="true" className="ml-2">→</span>
-            </Link>
+            </GuideInquiryLink>
           </div>
 
           <div className="rounded-[2rem] bg-[#17313A] p-6 text-white">
