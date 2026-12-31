@@ -1,29 +1,57 @@
+"use client";
+
+import { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { areaLinks } from "../home-page-data";
+import { trackEvent } from "../lib/analytics";
 
 export default function AreaGuidesSection() {
+  const [selected, setSelected] = useState(areaLinks.length - 1);
+  const area = areaLinks[selected];
+  const slug = area.href.split("/").pop()!;
+
   return (
-    <section id="areas" className="districts estate-wrap">
-      <p className="kicker">Local guides</p>
-      <div className="district-intro">
-        <h2>Where would you like to live?</h2>
-        <Link href="/rental-guides">All rental guides →</Link>
-      </div>
-      <div className="district-grid">
-        {areaLinks.map(({ name, image, href, description }) => (
-          <Link key={href} href={href} className="district">
-            <div>
-              <Image src={image} alt="" fill quality={60} sizes="(min-width: 1320px) 392px, (min-width: 980px) 30vw, (min-width: 640px) 45vw, 94vw" />
+    <section id="areas" className="neighbourhoods">
+      <div className="estate-wrap">
+        <p className="kicker">Your place in the GTA</p>
+        <div className="neighbourhood-head">
+          <h2>Six areas.<br /><em>Find your neighbourhood.</em></h2>
+          <p>Explore the commute, local character and everyday costs before choosing where to live.</p>
+        </div>
+        <div className="neighbourhood-layout">
+          <nav className="neighbourhood-list" aria-label="Explore GTA neighbourhoods">
+            {areaLinks.map((item, index) => (
+              <div key={item.href} className="neighbourhood-row" data-active={selected === index}>
+                <button type="button" aria-pressed={selected === index} aria-controls="neighbourhood-preview"
+                  onClick={() => {
+                    setSelected(index);
+                    trackEvent("area_preview", { area: item.name, source_page: "/" });
+                  }}>
+                  <strong>{item.name}</strong>
+                  <span>{item.description}</span>
+                </button>
+                <Link href={item.href} aria-label={`Read the ${item.name} rental guide`} title={`Read the ${item.name} rental guide`}>→</Link>
+              </div>
+            ))}
+          </nav>
+          <div className="neighbourhood-preview" id="neighbourhood-preview">
+            <div className="neighbourhood-photo" key={area.href}>
+              <Image src={area.image} alt="" fill quality={75} sizes="(min-width: 900px) 55vw, 92vw" />
             </div>
-            <h3>{name}<span aria-hidden="true">↗</span></h3>
-            <p>{description}</p>
-          </Link>
-        ))}
-      </div>
-      <div className="district-foot">
-        <Link href="/rental-documents/checklist-ontario">Ontario rental application checklist →</Link>
-        <Link href="#rental-inquiry">Request a rental shortlist →</Link>
+            <div className="neighbourhood-caption">
+              <p className="neighbourhood-selected" aria-live="polite">{area.name}</p>
+              <div className="neighbourhood-actions">
+                <Link className="editorial-button cream-button" href={area.href}>Explore the area <span aria-hidden="true">→</span></Link>
+                <a className="editorial-text light-text" href={`/?area=${slug}#rental-inquiry`}>Find a rental here <span aria-hidden="true">→</span></a>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div className="neighbourhood-foot">
+          <Link href="/rental-guides">All rental guides <span aria-hidden="true">→</span></Link>
+          <Link href="/rental-documents/checklist-ontario">Prepare your application <span aria-hidden="true">→</span></Link>
+        </div>
       </div>
     </section>
   );

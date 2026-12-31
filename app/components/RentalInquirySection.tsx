@@ -57,6 +57,7 @@ export default function RentalInquirySection() {
   const attribution = guideTopic === calculatorTopic ? { inquiry_topic: "rental_cost" }
     : guideTopic === "Proof of Funds guide" ? { inquiry_topic: "proof_of_funds" }
     : guideTopic === "Credit score guide" ? { inquiry_topic: "credit_score" }
+    : guideTopic === "Rental timing guide" ? { inquiry_topic: "rental_timing" }
     : guideTopic ? { inquiry_topic: "area_guide", source_guide: guideTopic } : {};
 
   useEffect(() => {
@@ -70,6 +71,7 @@ export default function RentalInquirySection() {
       setMounted(true);
       if (search.get("topic") === "proof-of-funds") setGuideTopic("Proof of Funds guide");
       if (search.get("topic") === "credit-score") setGuideTopic("Credit score guide");
+      if (search.get("topic") === "rental-timing") setGuideTopic("Rental timing guide");
       if (search.get("topic") === "rental-cost") setGuideTopic(calculatorTopic);
       if (area && Object.hasOwn(areas, area)) {
         const stations: Record<string,string> = {
@@ -161,7 +163,7 @@ export default function RentalInquirySection() {
       notes,
       status: "New Lead", followUpStage: "Initial",
       requestType: "Rental Inquiry",
-      sourceUrl: window.location.origin + window.location.pathname,
+      sourceUrl: window.location.origin + window.location.pathname + window.location.search,
     };
 
     try {
@@ -189,7 +191,7 @@ export default function RentalInquirySection() {
           </h2>
           <p className="mt-5 leading-7 text-[#17313A]/80">Tell me where and when you want to move. If you have a listing in mind, add its address in the optional question box.</p>
           <p className="mt-4 text-sm leading-6 text-[#17313A]/80">I’ll reply by email or phone. You don’t need a credit score, proof of income or documents to start.</p>
-          {guideTopic && <p className="mt-4 rounded-xl border border-[#2F6F6B]/25 bg-white/80 p-4 text-sm leading-6">{attribution.inquiry_topic === "area_guide" ? "For a shortlist, include your rent limit and any must-haves below." : "Add your question below. Please leave out personal financial details."}</p>}
+          {guideTopic && <p className="mt-4 rounded-xl border border-[#2F6F6B]/25 bg-white/80 p-4 text-sm leading-6">{["area_guide", "rental_timing"].includes(attribution.inquiry_topic ?? "") ? "For a shortlist, include your rent limit and any must-haves below." : "Add your question below. Please leave out personal financial details."}</p>}
           <a href="#rental-match" className="mt-6 inline-block font-semibold text-[#246860] underline underline-offset-4">Check your rental readiness →</a>
         </div>
 

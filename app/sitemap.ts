@@ -15,7 +15,6 @@ const areaSlugs = [
 
 const contentPages = [
   "blog",
-  ...posts.map(post => "blog/" + post.slug),
   "rent-vs-buy-calculator",
   "buy",
   "sell",
@@ -45,6 +44,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       url: BASE_URL + "/",
       changeFrequency: "weekly",
       priority: 1.0,
+      lastModified: "2026-12-30",
     },
     {
       url: BASE_URL + "/review",
@@ -69,6 +69,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
       url: BASE_URL + "/rent/" + slug,
       changeFrequency: "weekly" as const,
       priority: 0.8,
+    })),
+    ...posts.map((post) => ({
+      url: BASE_URL + "/blog/" + post.slug,
+      lastModified: post.datePublished,
     })),
     ...contentPages.map((path) => ({
       url: BASE_URL + "/" + path,

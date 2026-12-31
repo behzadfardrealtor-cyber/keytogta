@@ -27,6 +27,11 @@ const guideGroups = [
       "Build a clearer application package before you book showings or apply.",
     guides: [
       {
+        href: "/blog/when-to-start-looking-for-a-rental-toronto",
+        title: "When to start looking for a Toronto rental",
+        description: "Plan a six-week search before your move-in date, with a March 1 example and moving budget.",
+      },
+      {
         href: "/rental-documents/checklist-ontario",
         title: "Ontario Rental Application Document Checklist",
         description:

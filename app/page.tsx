@@ -1,6 +1,9 @@
 import type { Metadata } from "next";
 import { socialMetadata } from "./lib/social-metadata";
 import Link from "next/link";
+import Image from "next/image";
+import { posts } from "./blog/posts";
+import "./editorial.css";
 import AreaGuidesSection from "./components/AreaGuidesSection";
 import ContactSection from "./components/ContactSection";
 import FAQSection from "./components/FAQSection";
@@ -94,14 +97,18 @@ export default function Home() {
         }}
       />
       <SiteHeader />
-      <section className="skyline">
+      <section className="skyline editorial-hero">
         <Skyline />
         <div className="estate-wrap">
           <p className="kicker">Toronto &amp; Greater Toronto Area</p>
-          <h1>Rent, buy or sell<br /><em>a home in the GTA.</em></h1>
+          <h1>Make your next<br />move <em>in the GTA.</em></h1>
           <p className="invitation">
-            Have a listing in mind? Send me the link. I’ll check availability, arrange a viewing or compare recent sales nearby.
+            Rent, buy or sell with personal guidance across Toronto and the Greater Toronto Area. Send a listing, compare homes or plan your next move.
           </p>
+          <div className="hero-actions">
+            <Link className="editorial-button cream-button" href="#rental-inquiry">Find a rental <span aria-hidden="true">→</span></Link>
+            <Link className="editorial-text light-text" href="#areas">Explore neighbourhoods <span aria-hidden="true">↓</span></Link>
+          </div>
           <Agent />
         </div>
       </section>
@@ -112,6 +119,22 @@ export default function Home() {
         <Link href="/rent-vs-buy-calculator">Rent vs buy calculator →</Link>
         <Link href="/fa/rental-documents-toronto" lang="fa" dir="rtl">راهنمای فارسی مدارک اجاره ←</Link>
       </nav>
+      <section className="living-story estate-wrap">
+        <figure className="living-photo">
+          <div><Image src="/gta-editorial-interior.webp" alt="Illustrative warm modern living room with a Toronto skyline view" fill sizes="(min-width: 900px) 54vw, 92vw" /></div>
+          <figcaption>Illustrative interior · Visual inspiration for your search</figcaption>
+        </figure>
+        <div className="living-copy">
+          <p className="kicker">A personal approach</p>
+          <h2>Make room for<br /><em>the life you want.</em></h2>
+          <p className="living-lead">A good home fits your everyday life. Let’s compare the location, space, parking and total monthly cost before you decide.</p>
+          <div className="story-links">
+            <Link href="/gta-rental-cost-calculator"><span>Compare the full cost of two rentals</span><span aria-hidden="true">→</span></Link>
+            <Link href="/rent-vs-buy-calculator"><span>Work out whether to rent or buy</span><span aria-hidden="true">→</span></Link>
+            <Link href="#rental-inquiry"><span>Share what you’re looking for</span><span aria-hidden="true">→</span></Link>
+          </div>
+        </div>
+      </section>
       <AreaGuidesSection />
       <div className="estate-wrap"><StationLinks /></div>
       <RentalInquirySection />
@@ -128,14 +151,21 @@ export default function Home() {
         </p>
       </section>
 
-      <section className="estate-wrap pb-16">
-        <p className="kicker">Toronto real estate blog</p>
-        <h2 className="my-5 text-4xl">Before you make an offer</h2>
-        <nav className="district-foot">
-          <Link href="/blog/toronto-condo-parking-rent">Is parking included worth it? →</Link>
-          <Link href="/blog/toronto-condo-fees">Compare condo fees →</Link>
-          <Link href="/blog/selling-toronto-condo-net-proceeds">Estimate sale proceeds →</Link>
-        </nav>
+      <section className="estate-wrap home-journal">
+        <div className="journal-head">
+          <div><p className="kicker">The Key to GTA journal</p><h2>Plan your <em>next move.</em></h2></div>
+          <Link className="editorial-text" href="/blog">Read all articles <span aria-hidden="true">→</span></Link>
+        </div>
+        <div className="journal-grid">
+          {posts.filter((post, index) => index === 0 || post.category !== "Renting").slice(0, 3).map(post => (
+            <Link key={post.slug} className="journal-card" href={"/blog/" + post.slug}>
+              <div className="journal-image"><Image src={post.image} alt="" fill sizes="(min-width: 900px) 31vw, (min-width: 640px) 46vw, 90vw" /></div>
+              <p className="journal-category">{post.category} · {post.displayDate}</p>
+              <h3>{post.title}</h3>
+              <span className="editorial-text">Read the guide <span aria-hidden="true">→</span></span>
+            </Link>
+          ))}
+        </div>
       </section>
       <ServicesSection />
 

@@ -1,6 +1,54 @@
-export const posts = [
+type BlogPost = {
+  slug: string;
+  title: string;
+  category: string;
+  image: string;
+  datePublished: string;
+  displayDate: string;
+  intro: string;
+  sections: string[][];
+  source: string;
+  url: string;
+  tool: string;
+  action: string;
+  contact: string;
+  label: string;
+  related?: { href: string; label: string }[];
+  timingInquiry?: boolean;
+};
+
+export const posts: BlogPost[] = [
+  {
+    slug: "when-to-start-looking-for-a-rental-toronto",
+    title: "When should you start looking for an apartment in Toronto?",
+    category: "Renting",
+    image: "/gta-editorial-interior.webp",
+    datePublished: "2026-12-30",
+    displayDate: "30 December 2026",
+    intro: "Moving March 1, 2027? Work backwards from your move-in date. Here is a practical six-week Toronto rental search plan, from setting an all-in budget to booking viewings and getting the keys.",
+    sections: [
+      ["Six weeks before move-in: prepare your search", "For a March 1, 2027 move, use January 18 as a planning checkpoint. Begin monitoring earlier if your area, building, parking or bedroom requirements are specific. A four-to-six-week active search is a useful starting point for many GTA condo rentals, but individual availability and landlord timelines vary. Purpose-built rental buildings may have different booking windows.", "Write down three must-haves and three flexible preferences. For example, a two-bedroom near Line 4 might require parking and in-unit laundry, while a floor or exposure can be flexible. Set a maximum total monthly cost, and decide which commute you can accept."],
+      ["Five to four weeks before: book targeted viewings", "Between January 25 and February 1, ask about the earliest and latest acceptable move-in date before visiting. A vacant unit may be offered for an earlier start, while an occupied unit might be advertised well ahead of its availability. Confirm the actual date with the listing representative or building manager.", "Bring the same checklist to every viewing: layout and storage, noise, heat and air conditioning, laundry, natural light, parking and utility inclusions. Compare the full monthly bill, not just the advertised rent. If a move date is fixed, ask whether other suitable units are expected."],
+      ["Three weeks before: prepare a decision and moving budget", "On a hypothetical $2,300 monthly rent, budget $4,600 if first and last month's rent are due, plus $350 for moving and $100 for initial setup costs. Total planned cash is $5,050 in this example. Actual deposits, fees and moving costs depend on your agreement and applicable rules. Confirm each charge and who receives it, and leave a cushion for any overlap between homes.", "Have documents ready to share securely with a verified recipient. Review the written agreement, included services and start date before committing. If you already rent, check your current lease and applicable notice requirements before deciding when to leave."],
+      ["One week before: confirm the handover", "Confirm the key pickup, elevator booking if needed, insurance and utility start dates. Ask how to document the home's condition at move-in and who to contact about repairs. Keep your signed agreement and receipts accessible.", "If you are still looking, narrow the search to areas and units that can genuinely meet your date, budget and essentials. Contact Behzad with your move-in date, desired areas, bedroom count and parking needs to request current options."],
+    ],
+    source: "Financial Consumer Agency of Canada · Planning your move worksheet",
+    url: "https://www.canada.ca/en/financial-consumer-agency/services/renting-first-apartment/move-expense-worksheet.html",
+    tool: "/gta-rental-cost-calculator",
+    action: "Compare your full monthly rental costs",
+    contact: "/?topic=rental-timing#rental-inquiry",
+    label: "Ask Behzad for a rental shortlist",
+    timingInquiry: true,
+    related: [
+      { href: "/rental-documents/checklist-ontario", label: "Prepare your Ontario rental documents" },
+      { href: "/rent/north-york", label: "Explore North York rental areas" },
+      { href: "/rent/toronto", label: "Compare Toronto neighbourhoods" }
+    ],
+  },
   {
     slug: "toronto-condo-fees",
+    datePublished: "2026-12-25",
+    displayDate: "25 December 2026",
     title: "Toronto condo fees: what does the monthly payment cover?",
     category: "Buying",
     image: "/hero-toronto-aerial.jpg",
@@ -17,6 +65,8 @@ export const posts = [
   },
   {
     slug: "toronto-condo-parking-rent",
+    datePublished: "2026-12-25",
+    displayDate: "25 December 2026",
     title: "Is a Toronto condo cheaper with parking included?",
     category: "Renting",
     image: "/north-york.jpg",
@@ -33,6 +83,8 @@ export const posts = [
   },
   {
     slug: "selling-toronto-condo-net-proceeds",
+    datePublished: "2026-12-25",
+    displayDate: "25 December 2026",
     title: "Selling a Toronto condo: how much would you keep?",
     category: "Selling",
     image: "/hero-condo.jpg",

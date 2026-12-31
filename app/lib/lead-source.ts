@@ -2,6 +2,8 @@ const siteOrigin = "https://www.keytogta.ca";
 
 const rentalTopics: Readonly<Record<string, string>> = {
   "proof-of-funds": "/proof-of-funds-rental-application-ontario",
+  "credit-score": "/credit-score-rental-application-gta",
+  "rental-timing": "/blog/when-to-start-looking-for-a-rental-toronto",
   "rental-cost": "/gta-rental-cost-calculator",
 };
 
